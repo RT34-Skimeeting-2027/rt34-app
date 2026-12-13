@@ -148,6 +148,30 @@ textarea{resize:none;display:block}
 .pkte i{width:8px;height:8px;border-radius:50%;background:var(--linie)}.pkte i.an{background:var(--ink)}
 @media(hover:hover) and (pointer:fine){.zeile:hover,.ab:hover{background:var(--fl)}.btn:hover{border-color:var(--ink)}.btn.haupt:hover{border-color:var(--rot)}}
 @media(prefers-reduced-motion:reduce){#sh,#sheet.auf #sh{transition:opacity 150ms ease;transform:none}#sh{opacity:0}#sheet.auf #sh{opacity:1}.btn,.ib,.karte,.opt,nav a{transition:none}.btn:active,.ib:active,.karte:active,.opt:active,nav a:active{transform:none}}
+/* Ich, Chat, Profilbilder */
+.av{position:relative;overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av.nv{width:24px;height:24px}
+nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+nav a.an .av.nv{outline:2px solid var(--ink);outline-offset:1px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;margin:0 0 16px}
+.stat b{display:block;font:600 22px/1.2 var(--f);font-variant-numeric:tabular-nums}.stat span{color:var(--leise);font-size:14px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--fl);border-radius:12px;padding:4px;margin:0 0 8px}
+.seg button{min-height:44px;border:0;background:none;border-radius:9px;font:600 14px var(--f);color:var(--leise);cursor:pointer;padding:0 2px}
+.seg button.an{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.leer{text-align:center;color:var(--leise);padding:28px 16px;margin:0}
+.gitter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0 -16px}
+.gitter img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.bl{display:flex;flex-direction:column;gap:6px;padding:4px 0 12px}
+.bub{max-width:84%;padding:8px 12px 6px;border-radius:16px 16px 16px 4px;background:var(--fl);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.ich{align-self:flex-end;background:var(--rot);color:#fff;border-radius:16px 16px 4px 16px}
+.bub b{display:block;font:600 13px/1.4 var(--f);color:var(--leise)}
+.bub time{display:block;text-align:right;font-size:13px;opacity:.75;line-height:1.3}
+main.chat{padding-bottom:0;display:flex;flex-direction:column}
+main.chat .bl{flex:1}
+.komp{position:sticky;bottom:0;display:flex;gap:8px;padding:8px 0 10px;background:var(--bg)}
+.komp input{border-radius:999px}
+.komp .ib{background:var(--rot);color:#fff}
 </style>
 </head>
 <body>
@@ -156,7 +180,7 @@ textarea{resize:none;display:block}
   <img src="bilder/logo.png" alt="Logo Round Table 34">
   <h1>RT34 App</h1>
   <p>Ein Entwurf für unsere Club-App. Am Handy sieht sie aus wie rechts.</p>
-  <p>Drei Bereiche: Neues, Termine und Club. Schau dich um und stimm dann ab, ob wir das wollen.</p>
+  <p>Fünf Bereiche: Neues, Termine, Chat, Club und dein eigener Bereich. Schau dich um und stimm dann ab, ob wir das wollen.</p>
  </aside>
  <div id="app">
   <header id="kopf"></header>
@@ -164,7 +188,9 @@ textarea{resize:none;display:block}
   <nav aria-label="Bereiche">
    <a href="#start" data-t="start"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="voll" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Neues</a>
    <a href="#termine" data-t="termine"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Termine</a>
+   <a href="#chat" data-t="chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="voll" d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.3-4.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Chat</a>
    <a href="#club" data-t="club"><img src="bilder/logo.png" alt="">Club</a>
+   <a href="#ich" data-t="ich" id="ichtab"></a>
   </nav>
   <div id="sheet"><div id="grund"></div><div id="sh" role="dialog" aria-modal="true"><div id="griff"><i></i></div><div id="bin"></div></div></div>
   <div id="toast" role="status" aria-live="polite"></div>
@@ -191,7 +217,7 @@ const EIGEN=typeof window!=='undefined'&&!window.claude;
 const RM=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let Z={};try{Z=JSON.parse(localStorage.getItem('rt34v4')||'{}')||{}}catch(e){Z={}}
-['zu','mag','wahl','kom'].forEach(k=>{if(!Z[k]||typeof Z[k]!=='object'||Array.isArray(Z[k]))Z[k]={}});
+['zu','mag','wahl','kom','chat'].forEach(k=>{if(!Z[k]||typeof Z[k]!=='object'||Array.isArray(Z[k]))Z[k]={}});
 if(!Array.isArray(Z.posts))Z.posts=[];
 const sichern=()=>{try{localStorage.setItem('rt34v4',JSON.stringify(Z))}catch(e){}};
 
@@ -244,6 +270,15 @@ punsch:['Sonntag, 20. bis Mittwoch, 23. Dezember 2026.','In Grieskirchen, gemein
 const ZU={ski:'Kosten, Zimmer und Namen stehen hier, sobald du angemeldet bist.',reise:'Preise stehen hier, sobald du angemeldet bist.',punsch:'Die Diensteinteilung siehst du, sobald du angemeldet bist.'};
 /* Mitglieder und Ämter laut rt34.at */
 const M=[['Robin Aigner','Kassaprüfer'],['Matthias Baumgartner','Vizepräsident',1],['Nico Holzberger','Kassaprüfer'],['Norbert Kaszuba','Aufnahmeausschuss'],['Raimund Kröswang','Ehrenmitglied'],['Reinhard Niedermayer','Aufnahmeausschuss'],['Gerald Nußbichler','Ehrenmitglied'],['Thomas Pachner','Mitglied'],['Alexander Pamminger','IRO'],['Georg Pöttinger','Pastpräsident',1],['Johannes Ragailler','Präsident',1],['Georg Rizy','Mitglied'],['Thomas Rosner','Fotograf'],['Julius Schneitler','Ehrenmitglied'],['Rainer Sickinger','Sekretär',1],['Herbert Strassl','Ehrenpräsident'],['Stefan Wagner','Mitglied'],['Florian Waldenberger','Webmaster'],['Markus Weissenböck','Clubmaster'],['Martin Wernhart','Kassaprüfer'],['Alexander Wiesinger','Schatzmeister',1],['Robert Wurm','Mitglied']];
+/* Profilbilder kommen direkt von der Club-Website, hier wird nichts kopiert */
+const BILD='https://www.rt34.at/images/',MB=['ra.jpg','bm.jpg','nh.png','nk.jpg','rk.jpg','rn.jpg','gn.jpeg','tp.jpeg','ab.jpeg','gp.jpeg','rj.jpg','gr.jpg','tr.jpg','js.jpeg','rs.jpeg','hs.jpeg','sw.jpg','fw.jpg','mw.jpg','mw2.jpg','aw.jpg','rw.jpg'];
+const avM=(i,k='')=>`<span class="av ${k}"><img src="${BILD+MB[i]}" alt="" loading="lazy" onerror="this.remove()">${esc(ini(M[i][0]))}</span>`;
+const ichAv=()=>Z.ich!=null?avM(Z.ich):av('Du','du');
+const ichName=()=>Z.ich!=null?M[Z.ich][0]:'Du';
+const PERS='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="voll" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7z"/></svg>';
+const ichTab=()=>{const e=$('#ichtab');if(e)e.innerHTML=(Z.ich!=null?`<span class="av nv"><img src="${BILD+MB[Z.ich]}" alt="" onerror="this.remove()"></span>`:PERS)+'Ich'};
+/* Beispiel-Chats ohne Namen */
+const CHAT={club:{t:'Clubchat',n:[['Tabler A','Protokoll und Agenda sind raus, bitte lesen.','17:05'],['Tabler B','Danke! Wer bringt morgen den Servino mit?','17:12'],['Tabler C','Ich. Zwei Kartons sind schon im Auto.','17:20']]},ski:{t:'Skimeeting 2027',n:[['Tabler B','Wer fährt am Donnerstag und hat noch Platz?','18:20'],['Tabler C','Ich fahre um 7:00 ab Grieskirchen, drei Plätze frei.','18:31']]}};
 const DOK=[['d5','Protokoll 5. Meeting','2026-11-19','Protokolle'],['d4','Protokoll 4. Meeting','2026-11-05','Protokolle'],['d2','Protokoll 2. Meeting','2026-10-01','Protokolle'],['d1','Protokoll 1. Meeting','2026-09-16','Protokolle'],['a6','Agenda 6. Meeting','2026-12-03','Agenden'],['r1','Präsentation Clubreise 2027','2026-11-25','Events'],['r2','Handout Skimeeting 2027','2026-11-10','Events'],['r3','Sponsorenmappe Golfturnier','2026-04-13','Events']];
 /* Beispielbeiträge: ohne Namen, nur mit Amt */
 const P=[
@@ -255,7 +290,7 @@ const P=[
 {id:'p1',wer:'Servino-Team',d:'2026-11-05',x:'Servino ist da: Rotwein, Weißwein und Frizzante für den guten Zweck.'}
 ];
 
-let sM='',sS='',nFoto=null,iS=0,bf=null,tt=0,weg=[],rueck=false,stufe=0,erst=true;
+let sM='',sS='',nFoto=null,iS=0,bf=null,tt=0,weg=[],rueck=false,stufe=0,erst=true,fI='b',nachIntro=false;
 const FL=[];
 const alle=()=>[...FL,...Z.posts,...P];
 const kommend=()=>T.filter(t=>tage(t.b||t.d)>=0);
@@ -268,7 +303,7 @@ const terminZeile=t=>`<a class="zeile" href="#${ziel(t)}">${datBlock(t)}<span cl
 const dabei=id=>`<p class="lab">Bist du dabei?</p><div class="reihe"><button class="btn ${Z.zu[id]==='ja'?'an':''}" data-a="zu" data-id="${id}" data-w="ja">Ja</button><button class="btn ${Z.zu[id]==='nein'?'an':''}" data-a="zu" data-id="${id}" data-w="nein">Nein</button></div><p class="klein">Im Entwurf bleibt deine Antwort auf deinem Handy.</p>`;
 const umfrage=p=>p.wahl.map((o,i)=>`<button class="opt ${Z.wahl[p.id]===i?'an':''}" data-a="wahl" data-id="${p.id}" data-i="${i}"><span>${esc(o)}</span>${Z.wahl[p.id]===i?ic('ok',18):''}</button>`).join('');
 const post=(p,voll)=>{const n=(Z.kom[p.id]||[]).length,d=p.dok&&DOK.find(x=>x[0]===p.dok);
-return `<article class="post"><header>${av(p.wer,p.eigen?'du':'')}<div class="mi"><strong>${esc(p.wer)}</strong><small>${kurz(p.d)}</small></div>${p.eigen?`<button class="ib" data-a="loesch" data-id="${p.id}" aria-label="Beitrag löschen">${ic('x',18)}</button>`:''}</header>
+return `<article class="post"><header>${p.eigen?ichAv():av(p.wer)}<div class="mi"><strong>${esc(p.eigen?ichName():p.wer)}</strong><small>${kurz(p.d)}</small></div>${p.eigen?`<button class="ib" data-a="loesch" data-id="${p.id}" aria-label="Beitrag löschen">${ic('x',18)}</button>`:''}</header>
 ${p.x?`<p>${esc(p.x)}</p>`:''}${p.bild?`<img class="bild" src="${p.bild.indexOf('blob:')===0?p.bild:'bilder/'+p.bild}" alt="${esc(p.alt||'Foto')}" loading="lazy">`:''}${p.wahl?umfrage(p):''}
 ${d?`<a class="anh" href="#dok-${d[0]}">${ic('doc',20)}<span>${d[1]}</span>${PF}</a>`:''}${p.ev?`<a class="anh" href="#event-${p.ev}">${ic('cal',20)}<span>${E[p.ev].t}</span>${PF}</a>`:''}
 <div class="akt"><button class="ab ${Z.mag[p.id]?'an':''}" data-a="mag" data-id="${p.id}" aria-pressed="${!!Z.mag[p.id]}">${ic('herz',20)}<span>${Z.mag[p.id]?'Gefällt dir':'Gefällt mir'}</span></button>${voll?'':`<a class="ab" href="#post-${p.id}">${ic('kom',20)}<span>${n?n+(n===1?' Kommentar':' Kommentare'):'Kommentieren'}</span></a>`}</div></article>`};
@@ -286,7 +321,7 @@ const fakten=()=>{const m=T.find(t=>t.z&&/Meeting/.test(t.t)&&tage(t.d)>=0);retu
 const treffer=()=>{const q=sS.trim().toLowerCase();if(q.length<2)return `<p class="lab">Probier zum Beispiel</p><div class="stapel" style="margin-top:0">${['Nächstes Meeting','Skimeeting','Vorstand'].map(x=>`<button class="btn" data-a="tipp" data-q="${x}">${x}</button>`).join('')}</div>`;
  const ws=q.split(/\s+/).filter(w=>w.length>2),hat=s=>{s=s.toLowerCase();return s.includes(q)||ws.some(w=>s.includes(w))},f=fakten().filter(x=>(x[0]+' '+x[2]).toLowerCase().split(' ').some(k=>k===q||ws.some(w=>k.indexOf(w)===0))),t=kommend().filter(x=>hat(x.t+' '+(x.o||''))).slice(0,4),m=M.filter(x=>hat(x[0]+' '+x[1])).slice(0,5),d=DOK.filter(x=>hat(x[1])).slice(0,4);
  return (f.map(x=>`<div class="kom" style="margin-top:12px"><strong>${x[0]}</strong>${x[1]}</div>`).join('')+(t.length?`<p class="lab">Termine</p><div class="liste">${t.map(terminZeile).join('')}</div>`:'')+(m.length?`<p class="lab">Mitglieder</p><div class="liste">${m.map(mitZeile).join('')}</div>`:'')+(d.length?`<p class="lab">Dokumente</p><div class="liste">${d.map(dokZeile).join('')}</div>`:''))||'<p class="klein" style="margin-top:16px">Dazu habe ich nichts gefunden.</p>'};
-const mitZeile=m=>`<a class="zeile" href="#mitglied-${M.indexOf(m)}">${av(m[0])}<span class="mi"><strong>${m[0]}</strong><small>${m[1]}</small></span>${PF}</a>`;
+const mitZeile=m=>`<a class="zeile" href="#mitglied-${M.indexOf(m)}">${avM(M.indexOf(m))}<span class="mi"><strong>${m[0]}</strong><small>${m[1]}</small></span>${PF}</a>`;
 const dokZeile=d=>`<a class="zeile" href="#dok-${d[0]}"><span class="av">${ic('doc',20)}</span><span class="mi"><strong>${d[1]}</strong><small>${kurz(d[2])} ${D(d[2]).getFullYear()}</small></span>${PF}</a>`;
 const mitListe=()=>{const q=sM.toLowerCase(),l=M.filter(m=>!q||(m[0]+' '+m[1]).toLowerCase().includes(q));return l.length?l.map(mitZeile).join(''):'<p class="klein" style="padding:0 16px">Niemand gefunden.</p>'};
 
@@ -294,7 +329,7 @@ const mitListe=()=>{const q=sM.toLowerCase(),l=M.filter(m=>!q||(m[0]+' '+m[1]).t
 const seite=h=>{
  if(h==='start'){const n=kommend()[0];return {tab:'start',st:0,html:`${Z.stimme?'':`<div class="hinw"><strong>Das ist ein Entwurf für unsere Club-App.</strong><span>Schau dich in Ruhe um. Danach kannst du sagen, ob wir das wollen.</span><button class="lnk" data-a="stimm">Zur Abstimmung</button></div>`}
 ${n?`<p class="lab" ${Z.stimme?'style="margin-top:0"':''}>Als Nächstes</p>${terminKarte(n)}`:''}
-<p class="lab">Neues</p><button class="neu" data-a="schreib">${av('Du','du')}<span>Was gibt's Neues?</span></button>${alle().map(p=>post(p)).join('')}
+<p class="lab">Neues</p><button class="neu" data-a="schreib">${ichAv()}<span>Was gibt's Neues?</span></button>${alle().map(p=>post(p)).join('')}
 <p class="fuss">Das sind Beispielbeiträge.</p>`}}
  if(h==='termine'){const k=kommend(),alt=T.filter(t=>tage(t.b||t.d)<0).reverse();let mo='';return {tab:'termine',st:0,html:`<h2>Termine</h2><p class="sub">Tipp einen Termin an, dann siehst du mehr.</p>
 ${k.map(t=>{const x=D(t.d),m=MO[x.getMonth()]+' '+x.getFullYear(),kopf=m!==mo?(mo?'</div>':'')+`<p class="lab">${m}</p><div class="liste">`:'';mo=m;return kopf+terminZeile(t)}).join('')}</div>
@@ -302,7 +337,15 @@ ${k.map(t=>{const x=D(t.d),m=MO[x.getMonth()]+' '+x.getFullYear(),kopf=m!==mo?(m
 ${alt.length?`<details><summary class="lab" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Vergangene Termine anzeigen</summary><div class="liste">${alt.map(terminZeile).join('')}</div></details>`:''}`}}
  if(h==='club')return {tab:'club',st:0,html:`<div class="profil"><img src="bilder/logo.png" alt="Logo Round Table 34"><h2>Round Table 34</h2><p>Grieskirchen</p></div>
 <div class="liste">${[['mitglieder','leute','Mitglieder',M.length+' Tabler'],['dokumente','doc','Dokumente','Protokolle, Agenden, Unterlagen'],['ueber','info','Über Round Table','Wer wir sind']].map(r=>`<a class="zeile" href="#${r[0]}"><span class="av">${ic(r[1],20)}</span><span class="mi"><strong>${r[2]}</strong><small>${r[3]}</small></span>${PF}</a>`).join('')}</div>
-<p class="lab">Dieser Entwurf</p><div class="liste"><button class="zeile" data-a="stimm"><span class="av">${ic('daumen',20)}</span><span class="mi"><strong>Abstimmen</strong><small>${Z.stimme?'Deine Stimme: '+(Z.stimme==='ja'?'dafür':'dagegen'):'Wollen wir diese App?'}</small></span>${PF}</button><button class="zeile" data-a="intro"><span class="av">${ic('frage',20)}</span><span class="mi"><strong>So funktioniert die App</strong><small>Kurze Einführung in drei Schritten</small></span>${PF}</button></div>`};
+<p class="lab">Dieser Entwurf</p><div class="liste"><button class="zeile" data-a="stimm"><span class="av">${ic('daumen',20)}</span><span class="mi"><strong>Abstimmen</strong><small>${Z.stimme?'Deine Stimme: '+(Z.stimme==='ja'?'dafür':'dagegen'):'Wollen wir diese App?'}</small></span>${PF}</button><button class="zeile" data-a="intro"><span class="av">${ic('frage',20)}</span><span class="mi"><strong>So funktioniert die App</strong><small>Kurze Einführung in vier Schritten</small></span>${PF}</button></div>`};
+ if(h==='ich'){if(Z.ich==null)return {tab:'ich',st:0,html:`<h2>Wer bist du?</h2><p class="sub">Tipp auf deinen Namen, dann siehst du deinen Bereich.</p><div class="liste">${M.map((m,i)=>`<button class="zeile" data-a="binich" data-i="${i}">${avM(i)}<span class="mi"><strong>${m[0]}</strong><small>${m[1]}</small></span></button>`).join('')}</div><p class="klein">Im Entwurf gibt es noch kein Passwort. In der echten App meldest du dich an.</p>${nachIntro?'<div class="stapel"><button class="btn" data-a="spaeter">Später</button></div>':''}`};
+  const m=M[Z.ich],meine=alle().filter(p=>p.eigen),zus=T.filter(t=>Z.zu[t.id]==='ja'&&tage(t.b||t.d)>=0),fo=FL.filter(p=>p.bild);
+  const inhalt=fI==='b'?(meine.length?meine.map(p=>post(p)).join(''):'<p class="leer">Noch keine Beiträge von dir.</p>'):fI==='z'?(zus.length?`<div class="liste">${zus.map(terminZeile).join('')}</div>`:'<p class="leer">Noch keine Zusagen. Tipp bei einem Termin auf „Ja“.</p>'):fI==='f'?(fo.length?`<div class="gitter">${fo.map(p=>`<img src="${p.bild}" alt="Dein Foto">`).join('')}</div>`:'<p class="leer">Noch keine Fotos von dir.</p>'):`<div class="zu" style="margin-top:8px">${ic('schloss',20)}<span>Hier steht, worum du dich kümmerst: dein Amt und die Aufgaben, die dir jemand zuteilt. Im Entwurf ist noch nichts zugeteilt.</span></div>`;
+  return {tab:'ich',st:0,html:`<div class="profil">${avM(Z.ich,'gr')}<h2 style="margin-top:8px">${m[0]}</h2><p>${m[1]} · Round Table 34</p></div>
+<div class="stat"><div><b>${meine.length}</b><span>Beiträge</span></div><div><b>${zus.length}</b><span>Zusagen</span></div><div><b>${fo.length}</b><span>Fotos</span></div></div>
+<div class="seg">${[['b','Beiträge'],['z','Zusagen'],['f','Fotos'],['a','Aufgaben']].map(x=>`<button class="${fI===x[0]?'an':''}" data-a="fi" data-id="${x[0]}">${x[1]}</button>`).join('')}</div>${inhalt}
+<div class="stapel"><button class="btn" data-a="schreib">${ic('kamera',20)}Neuer Beitrag</button></div><p style="text-align:center;margin:8px 0 0"><button class="lnk" data-a="nichtich">Nicht ${m[0].split(' ')[0]}? Person wechseln</button></p>`}}
+ if(h==='chat')return {tab:'chat',st:0,html:`<h2>Chat</h2><p class="sub">Schreib dem ganzen Tisch oder nur einer Runde.</p><div class="liste">${Object.keys(CHAT).map(id=>{const c=CHAT[id],e=Z.chat[id]||[],l=e.length?['Du',e[e.length-1].x]:c.n[c.n.length-1];return `<a class="zeile" href="#chat-${id}"><span class="av">${ic('kom',20)}</span><span class="mi"><strong>${c.t}</strong><small>${esc((l[0]+': '+l[1]).slice(0,60))}</small></span>${PF}</a>`}).join('')}</div><p class="fuss">Das sind Beispielnachrichten.</p>`};
  if(h==='mitglieder')return {tab:'club',st:1,t:'Mitglieder',z:'club',html:`<input id="suche-mit" type="search" aria-label="Mitglied suchen" placeholder="Name oder Amt suchen" value="${esc(sM)}" autocomplete="off" style="margin-bottom:8px"><div class="liste" id="liste-mit">${mitListe()}</div>`};
  if(h==='dokumente'){let g='';return {tab:'club',st:1,t:'Dokumente',z:'club',html:DOK.map(d=>{const kopf=d[3]!==g?(g?'</div>':'')+`<p class="lab" ${g?'':'style="margin-top:0"'}>${d[3]}</p><div class="liste">`:'';g=d[3];return kopf+dokZeile(d)}).join('')+'</div>'}}
  if(h==='ueber')return {tab:'club',st:1,t:'Über Round Table',z:'club',html:`<h2>Adopt, adapt, improve</h2><p class="sub">Gute Ideen annehmen, anpassen und verbessern.</p>
@@ -321,9 +364,10 @@ ${tage(t.b||t.d)<0?'':`<div class="stapel"><button class="btn haupt" data-a="kal
   if(tl&&sub==='programm')return {tab:'termine',st:2,t:'Programm',z:'event-'+id,html:PROG[id].map((g,n)=>`<p class="lab" ${n?'':'style="margin-top:0"'}>${g[0]}</p><ul class="tage">${g[1].map(s=>`<li><b>${s[0]}</b><div>${s[1]}${s[2]?`<small>${s[2]}</small>`:''}</div></li>`).join('')}</ul>`).join('')};
   if(tl&&sub==='dabei')return {tab:'termine',st:2,t:'Wer ist dabei',z:'event-'+id,html:`<h2>14 Tabler</h2><p class="sub">12 schlafen im Chalet, 2 organisieren ihr Bett selbst.</p><div class="zu">${ic('schloss',20)}<span>Die Namen siehst du, sobald du angemeldet bist.</span></div>`};
   if(tl&&sub==='wissen')return {tab:'termine',st:2,t:'Gut zu wissen',z:'event-'+id,html:`<ul class="pkt">${WISSEN[id].map(x=>`<li>${x}</li>`).join('')}</ul>${ZU[id]?`<div class="zu">${ic('schloss',20)}<span>${ZU[id]}</span></div>`:''}`}}
+ if(a==='chat'){const c=CHAT[b];if(c)return {tab:'chat',st:1,t:c.t,z:'chat',chat:1,html:`<div class="bl">${c.n.map(n=>`<div class="bub"><b>${n[0]}</b>${n[1]}<time>${n[2]}</time></div>`).join('')}${(Z.chat[b]||[]).map(n=>`<div class="bub ich">${esc(n.x)}<time>${esc(n.z)}</time></div>`).join('')}</div><form class="komp" data-f="chatneu" data-id="${b}"><input id="ct" aria-label="Nachricht" placeholder="Nachricht" autocomplete="off"><button class="ib" aria-label="Senden">${ic('flug',20)}</button></form>`}}
  if(a==='post'){const p=alle().find(x=>x.id===b);if(p){const k=Z.kom[p.id]||[];return {tab:'start',st:1,t:'Beitrag',z:'start',html:`${post(p,1)}<p class="lab">Kommentare</p>${k.length?k.map(c=>`<div class="kom"><strong>Du</strong>${esc(c)}</div>`).join(''):'<p class="klein" style="margin-top:0">Noch keine Kommentare.</p>'}
 <form class="komf" data-f="kom" data-id="${p.id}"><input id="ki" aria-label="Kommentar" placeholder="Kommentar schreiben" autocomplete="off"><button class="ib" aria-label="Senden">${ic('flug',20)}</button></form>`}}}
- if(a==='mitglied'){const m=M[+b];if(m)return {tab:'club',st:2,t:'Mitglied',z:'mitglieder',html:`<div class="profil">${av(m[0],'gr')}<h2 style="margin-top:8px">${m[0]}</h2><p>${m[1]}</p></div><div class="zu">${ic('schloss',20)}<span>Telefon und Mail siehst du, sobald du angemeldet bist.</span></div>`}}
+ if(a==='mitglied'){const m=M[+b];if(m)return {tab:'club',st:2,t:'Mitglied',z:'mitglieder',html:`<div class="profil">${avM(+b,'gr')}<h2 style="margin-top:8px">${m[0]}</h2><p>${m[1]}</p></div><div class="zu">${ic('schloss',20)}<span>Telefon und Mail siehst du, sobald du angemeldet bist.</span></div>`}}
  if(a==='dok'){const d=DOK.find(x=>x[0]===b);if(d)return {tab:'club',st:2,t:'Dokument',z:'dokumente',html:`<div class="profil"><span class="av gr">${ic('doc',30)}</span><h2 style="margin-top:8px">${d[1]}</h2><p>${lang(d[2])}</p></div><div class="zu">${ic('schloss',20)}<span>Im Entwurf ist kein Dokument hinterlegt. In der App öffnet sich hier das PDF, sichtbar nur für Mitglieder.</span></div>`}}
  return null};
 
@@ -338,7 +382,7 @@ const stimmBlatt=()=>{const s=Z.stimme,txt='RT34 App: Ich bin '+(s==='ja'?'dafü
 ${s?`<p class="lab">Magst du noch etwas dazu sagen?</p><input id="stimmtext" aria-label="Anmerkung" placeholder="Zum Beispiel: Was fehlt dir?" value="${esc(Z.stimmtext||'')}" autocomplete="off">
 <div class="stapel"><a class="btn haupt" id="stimmlink" href="${esc(wa(txt))}" target="_blank" rel="noopener">Antwort per WhatsApp senden</a>${zuKnopf}</div><p class="klein">WhatsApp öffnet sich mit deiner Antwort. Schick sie in den Clubchat.</p>`:''}`};
 const suchBlatt=()=>`<h3>Suchen</h3><input id="suchfeld" type="search" aria-label="Suchen" placeholder="Termin, Name oder Dokument" value="${esc(sS)}" autocomplete="off"><div id="suchtreffer">${treffer()}</div>`;
-const SCHRITTE=[['logo','Servus am Tisch','Das ist ein Entwurf für unsere Club-App. In drei Schritten zeigen wir dir, wie sie geht.'],['home','Neues','Alles, was am Tisch passiert, an einem Ort. So wie du es von Instagram oder Facebook kennst.'],['cal','Termine','Meetings und Events auf einen Blick. Ein Tipp, und der Termin steht in deinem Kalender.'],['daumen','Deine Meinung','Schau dich um. Am Ende kannst du abstimmen, ob wir das wollen.']];
+const SCHRITTE=[['logo','Servus am Tisch','Das ist ein Entwurf für unsere Club-App. In vier Schritten zeigen wir dir, wie sie geht.'],['home','Neues','Alles, was am Tisch passiert, an einem Ort. So wie du es von Instagram oder Facebook kennst.'],['cal','Termine','Meetings und Events auf einen Blick. Ein Tipp, und der Termin steht in deinem Kalender.'],['leute','Dein Bereich','Dein Profil mit deinen Beiträgen, Zusagen und Fotos. Dazu der Chat mit dem Tisch.'],['daumen','Deine Meinung','Schau dich um. Am Ende kannst du abstimmen, ob wir das wollen.']];
 const introZeig=()=>{const s=SCHRITTE[iS],l=iS===SCHRITTE.length-1,e=$('#intro');e.hidden=false;e.innerHTML=`<div class="oben">${l?'':'<button class="lnk" data-a="introzu">Überspringen</button>'}</div><div class="schritt"><span class="kreis">${s[0]==='logo'?'<img src="bilder/logo.png" alt="">':ic(s[0],44)}</span><h2>${s[1]}</h2><p>${s[2]}</p></div><div class="pkte">${SCHRITTE.map((x,i)=>`<i class="${i===iS?'an':''}"></i>`).join('')}</div><button class="btn haupt" data-a="${l?'introzu':'introweiter'}">${l?"Los geht's":'Weiter'}</button>`};
 
 const main=$('#inhalt'),sheet=$('#sheet'),sh=$('#sh');let DL=null,akt='start',aktS=null;
@@ -346,15 +390,19 @@ try{if(typeof window!=='undefined'&&window.claude&&window.claude.use)window.clau
 const blatt=f=>{bf=f;$('#bin').innerHTML=f();$('#bin').scrollTop=0;sheet.classList.add('auf')};
 const zu=()=>{bf=null;sheet.classList.remove('auf')};
 const toast=s=>{const e=$('#toast');e.textContent=s;e.classList.add('an');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('an'),3200)};
-const kopf=()=>{const k=$('#kopf');k.classList.toggle('tief',!!aktS.z);k.innerHTML=aktS.z?`<button class="ib" data-a="zurueck" aria-label="Zurück">${ic('zur',24)}</button><h1>${aktS.t}</h1>`:`<img src="bilder/logo.png" alt=""><h1>Round Table 34</h1><button class="ib" data-a="suche" aria-label="Suchen">${ic('such',22)}</button>`};
-const neu=()=>{const s=main.scrollTop,x=seite(akt);if(x){aktS=x;main.innerHTML=x.html}main.scrollTop=s;if(bf)$('#bin').innerHTML=bf()};
+const kopf=()=>{ichTab();const k=$('#kopf');k.classList.toggle('tief',!!aktS.z);k.innerHTML=aktS.z?`<button class="ib" data-a="zurueck" aria-label="Zurück">${ic('zur',24)}</button><h1>${aktS.t}</h1>`:`<img src="bilder/logo.png" alt=""><h1>Round Table 34</h1><button class="ib" data-a="suche" aria-label="Suchen">${ic('such',22)}</button>`};
+const neu=()=>{const s=main.scrollTop,x=seite(akt);if(x){aktS=x;main.innerHTML=x.html}main.scrollTop=x&&x.chat?main.scrollHeight:s;ichTab();if(bf)$('#bin').innerHTML=bf()};
 const zeige=()=>{let h=location.hash.slice(1),x=seite(h);if(!x){h='start';x=seite(h)}
  if(x.st===0){weg=[h]}else if(rueck){}else if(weg[weg.length-2]===h){weg.pop()}else weg.push(h);rueck=false;
  const r=erst?0:x.st>stufe?1:x.st<stufe?-1:0;erst=false;akt=h;aktS=x;stufe=x.st;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('an',a.dataset.t===x.tab));
- zu();kopf();main.innerHTML=x.html;main.scrollTop=0;
+ zu();kopf();main.classList.toggle('chat',!!x.chat);main.innerHTML=x.html;main.scrollTop=x.chat?main.scrollHeight:0;
  if(r&&!RM&&main.animate)main.animate([{opacity:0,transform:'translateX('+(r*22)+'px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.32,.72,0,1)'})};
 
 const AKT={
+binich(b){Z.ich=+b.dataset.i;toast('Servus '+M[Z.ich][0].split(' ')[0]+'!');if(nachIntro){nachIntro=false;sichern();location.hash='start';return false}},
+nichtich(){delete Z.ich},
+spaeter(){nachIntro=false;location.hash='start';return false},
+fi(b){fI=b.dataset.id},
 zurueck(){weg.pop();const z=weg[weg.length-1]||aktS.z;rueck=true;location.hash=z;return false},
 suche(){blatt(suchBlatt);setTimeout(()=>{const f=$('#suchfeld');if(f)f.focus()},80);return false},
 tipp(b){sS=b.dataset.q;const f=$('#suchfeld');if(f)f.value=sS;$('#suchtreffer').innerHTML=treffer();return false},
@@ -364,7 +412,7 @@ stimme(b){Z.stimme=b.dataset.w},
 kal(b){const id=b.dataset.id;blatt(()=>kalBlatt(id));return false},
 ical(b){const id=b.dataset.id;if(!DL)return false;DL.save({filename:'rt34-'+id+'.ics',data:ics(id==='alle'?kommend():[T.find(x=>x.id===id)])}).then(()=>toast('Kalenderdatei gespeichert.'),()=>toast('Speichern abgebrochen.'));return false},
 intro(){iS=0;introZeig();return false},introweiter(){iS++;introZeig();return false},
-introzu(){$('#intro').hidden=true;Z.intro=1},
+introzu(){$('#intro').hidden=true;Z.intro=1;if(Z.ich==null){nachIntro=true;sichern();location.hash='ich';return false}},
 schliessen(){zu();return false},
 zu(b){const id=b.dataset.id,w=b.dataset.w;if(Z.zu[id]===w)delete Z.zu[id];else Z.zu[id]=w;toast(Z.zu[id]==='ja'?'Gemerkt: Du bist dabei.':Z.zu[id]==='nein'?'Gemerkt: Du bist nicht dabei.':'Antwort zurückgenommen.')},
 wahl(b){const id=b.dataset.id,i=+b.dataset.i;if(Z.wahl[id]===i)delete Z.wahl[id];else Z.wahl[id]=i},
@@ -373,6 +421,7 @@ loesch(b){const id=b.dataset.id;Z.posts=Z.posts.filter(p=>p.id!==id);const i=FL.
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(e.target.id==='grund')zu();return}const f=AKT[b.dataset.a];if(!f)return;if(f(b)!==false){sichern();neu()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f;
+ if(f==='chatneu'){const x=$('#ct').value.trim(),id=e.target.dataset.id;if(!x)return;const n=new Date();(Z.chat[id]=Z.chat[id]||[]).push({x,z:p2(n.getHours())+':'+p2(n.getMinutes())});setTimeout(()=>{const c=$('#ct');if(c)c.focus()},0)}
  if(f==='kom'){const x=$('#ki').value.trim(),id=e.target.dataset.id;if(!x)return;(Z.kom[id]=Z.kom[id]||[]).push(x)}
  if(f==='neu'){const x=$('#n-text').value.trim();if(!x&&!nFoto){toast('Schreib zuerst ein paar Worte.');return}const n=new Date(),p={id:'e'+n.getTime(),wer:'Du',d:n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate(),x,eigen:1};if(nFoto){p.bild=nFoto;FL.unshift(p);nFoto=null}else Z.posts.unshift(p);zu();toast('Gepostet. Im Entwurf siehst nur du den Beitrag.')}
  sichern();neu()});
