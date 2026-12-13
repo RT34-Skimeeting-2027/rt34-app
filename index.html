@@ -9,11 +9,11 @@
 <style>
 @font-face{font-family:'Figtree';font-weight:400;font-display:swap;src:url(fonts/Figtree-400-latin.woff2) format('woff2')}
 @font-face{font-family:'Figtree';font-weight:600;font-display:swap;src:url(fonts/Figtree-600-latin.woff2) format('woff2')}
-/* Hell und ruhig: Weiss, Schwarz und das Rot aus dem Logo. Dunkel folgt dem Geraet. */
-:root{color-scheme:light;--bg:#fff;--fl:#f3f4f6;--ink:#111214;--leise:#646a73;--linie:#e7e9ec;--aussen:#eceef1;--rot:#d6202a;--rot-t:#c41d26;
+/* Clubfarben: Weiss, Schwarz und das Rot aus dem Logo, Grau ohne Farbstich. Dunkel folgt dem Geraet. */
+:root{color-scheme:light;--bg:#fff;--fl:#f4f4f4;--ink:#111;--leise:#666;--linie:#e6e6e6;--aussen:#ededed;--rot:#d6202a;--rot-t:#c41d26;
 --eo:cubic-bezier(.23,1,.32,1);--ed:cubic-bezier(.32,.72,0,1);--f:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1012;--fl:#1a1c20;--ink:#f1f2f4;--leise:#9ba2ac;--linie:#282b31;--aussen:#050506;--rot-t:#ff6e68}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f1012;--fl:#1a1c20;--ink:#f1f2f4;--leise:#9ba2ac;--linie:#282b31;--aussen:#050506;--rot-t:#ff6e68}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--fl:#171717;--ink:#f5f5f5;--leise:#a0a0a0;--linie:#2a2a2a;--aussen:#000;--rot-t:#ff6e68}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--fl:#171717;--ink:#f5f5f5;--leise:#a0a0a0;--linie:#2a2a2a;--aussen:#000;--rot-t:#ff6e68}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -27,7 +27,7 @@ button,input,textarea{font:inherit;color:inherit}
 @media(min-width:960px) and (min-height:640px){
  #rahmen{padding:20px 32px}
  .seite{display:block;max-width:360px}
- #app{height:min(100%,860px);width:402px;flex:none;border-radius:44px;border:10px solid #111214;box-shadow:0 30px 80px rgba(0,0,0,.22)}
+ #app{height:min(100%,860px);width:402px;flex:none;border-radius:44px;border:10px solid #111;box-shadow:0 30px 80px rgba(0,0,0,.22)}
 }
 .seite img{width:72px;height:72px;border-radius:50%}
 .seite h1{font:600 40px/1.1 var(--f);margin:18px 0 10px;letter-spacing:-.02em}
@@ -137,6 +137,7 @@ textarea{resize:none;display:block}
 #bin h3{font:600 21px/1.2 var(--f);margin:0 0 6px}
 #toast{position:absolute;left:16px;right:16px;bottom:84px;z-index:6;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font:600 15px/1.35 var(--f);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity 200ms ease,transform 260ms var(--eo)}
 #toast.an{opacity:1;transform:none}
+#toast.hoch{bottom:150px}
 #intro{position:absolute;inset:0;z-index:8;background:var(--bg);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top,0px)) 24px max(24px,env(safe-area-inset-bottom,0px))}
 #intro .oben{display:flex;justify-content:flex-end;min-height:44px}
 .schritt{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px}
@@ -340,7 +341,7 @@ ${alt.length?`<details><summary class="lab" style="cursor:pointer;min-height:44p
 <p class="lab">Dieser Entwurf</p><div class="liste"><button class="zeile" data-a="stimm"><span class="av">${ic('daumen',20)}</span><span class="mi"><strong>Abstimmen</strong><small>${Z.stimme?'Deine Stimme: '+(Z.stimme==='ja'?'dafür':'dagegen'):'Wollen wir diese App?'}</small></span>${PF}</button><button class="zeile" data-a="intro"><span class="av">${ic('frage',20)}</span><span class="mi"><strong>So funktioniert die App</strong><small>Kurze Einführung in vier Schritten</small></span>${PF}</button></div>`};
  if(h==='ich'){if(Z.ich==null)return {tab:'ich',st:0,html:`<h2>Wer bist du?</h2><p class="sub">Tipp auf deinen Namen, dann siehst du deinen Bereich.</p><div class="liste">${M.map((m,i)=>`<button class="zeile" data-a="binich" data-i="${i}">${avM(i)}<span class="mi"><strong>${m[0]}</strong><small>${m[1]}</small></span></button>`).join('')}</div><p class="klein">Im Entwurf gibt es noch kein Passwort. In der echten App meldest du dich an.</p>${nachIntro?'<div class="stapel"><button class="btn" data-a="spaeter">Später</button></div>':''}`};
   const m=M[Z.ich],meine=alle().filter(p=>p.eigen),zus=T.filter(t=>Z.zu[t.id]==='ja'&&tage(t.b||t.d)>=0),fo=FL.filter(p=>p.bild);
-  const inhalt=fI==='b'?(meine.length?meine.map(p=>post(p)).join(''):'<p class="leer">Noch keine Beiträge von dir.</p>'):fI==='z'?(zus.length?`<div class="liste">${zus.map(terminZeile).join('')}</div>`:'<p class="leer">Noch keine Zusagen. Tipp bei einem Termin auf „Ja“.</p>'):fI==='f'?(fo.length?`<div class="gitter">${fo.map(p=>`<img src="${p.bild}" alt="Dein Foto">`).join('')}</div>`:'<p class="leer">Noch keine Fotos von dir.</p>'):`<div class="zu" style="margin-top:8px">${ic('schloss',20)}<span>Hier steht, worum du dich kümmerst: dein Amt und die Aufgaben, die dir jemand zuteilt. Im Entwurf ist noch nichts zugeteilt.</span></div>`;
+  const inhalt=fI==='b'?(meine.length?meine.map(p=>post(p)).join(''):'<p class="leer">Noch keine Beiträge von dir.</p>'):fI==='z'?(zus.length?`<div class="liste">${zus.map(terminZeile).join('')}</div>`:'<p class="leer">Noch keine Zusagen. Tipp bei einem Termin auf „Ja“.</p>'):fI==='f'?(fo.length?`<div class="gitter">${fo.map(p=>`<img src="${p.bild}" alt="Dein Foto">`).join('')}</div>`:'<p class="leer">Noch keine Fotos von dir.</p>'):`<div class="liste"><div class="zeile" style="cursor:default"><span class="av">${ic('info',20)}</span><span class="mi"><strong>Dein Amt</strong><small>${m[1]}</small></span></div></div><div class="zu" style="margin-top:8px">${ic('schloss',20)}<span>Aufgaben, die dir jemand zuteilt, stehen später hier. Im Entwurf ist noch nichts zugeteilt.</span></div>`;
   return {tab:'ich',st:0,html:`<div class="profil">${avM(Z.ich,'gr')}<h2 style="margin-top:8px">${m[0]}</h2><p>${m[1]} · Round Table 34</p></div>
 <div class="stat"><div><b>${meine.length}</b><span>Beiträge</span></div><div><b>${zus.length}</b><span>Zusagen</span></div><div><b>${fo.length}</b><span>Fotos</span></div></div>
 <div class="seg">${[['b','Beiträge'],['z','Zusagen'],['f','Fotos'],['a','Aufgaben']].map(x=>`<button class="${fI===x[0]?'an':''}" data-a="fi" data-id="${x[0]}">${x[1]}</button>`).join('')}</div>${inhalt}
@@ -364,7 +365,7 @@ ${tage(t.b||t.d)<0?'':`<div class="stapel"><button class="btn haupt" data-a="kal
   if(tl&&sub==='programm')return {tab:'termine',st:2,t:'Programm',z:'event-'+id,html:PROG[id].map((g,n)=>`<p class="lab" ${n?'':'style="margin-top:0"'}>${g[0]}</p><ul class="tage">${g[1].map(s=>`<li><b>${s[0]}</b><div>${s[1]}${s[2]?`<small>${s[2]}</small>`:''}</div></li>`).join('')}</ul>`).join('')};
   if(tl&&sub==='dabei')return {tab:'termine',st:2,t:'Wer ist dabei',z:'event-'+id,html:`<h2>14 Tabler</h2><p class="sub">12 schlafen im Chalet, 2 organisieren ihr Bett selbst.</p><div class="zu">${ic('schloss',20)}<span>Die Namen siehst du, sobald du angemeldet bist.</span></div>`};
   if(tl&&sub==='wissen')return {tab:'termine',st:2,t:'Gut zu wissen',z:'event-'+id,html:`<ul class="pkt">${WISSEN[id].map(x=>`<li>${x}</li>`).join('')}</ul>${ZU[id]?`<div class="zu">${ic('schloss',20)}<span>${ZU[id]}</span></div>`:''}`}}
- if(a==='chat'){const c=CHAT[b];if(c)return {tab:'chat',st:1,t:c.t,z:'chat',chat:1,html:`<div class="bl">${c.n.map(n=>`<div class="bub"><b>${n[0]}</b>${n[1]}<time>${n[2]}</time></div>`).join('')}${(Z.chat[b]||[]).map(n=>`<div class="bub ich">${esc(n.x)}<time>${esc(n.z)}</time></div>`).join('')}</div><form class="komp" data-f="chatneu" data-id="${b}"><input id="ct" aria-label="Nachricht" placeholder="Nachricht" autocomplete="off"><button class="ib" aria-label="Senden">${ic('flug',20)}</button></form>`}}
+ if(a==='chat'){const c=CHAT[b];if(c)return {tab:'chat',st:1,t:c.t,z:'chat',chat:1,html:`<p class="fuss" style="margin:0 0 8px">Beispielnachrichten. Was du schreibst, bleibt auf deinem Handy.</p><div class="bl">${c.n.map(n=>`<div class="bub"><b>${n[0]}</b>${n[1]}<time>${n[2]}</time></div>`).join('')}${(Z.chat[b]||[]).map(n=>`<div class="bub ich">${esc(n.x)}<time>${esc(n.z)}</time></div>`).join('')}</div><form class="komp" data-f="chatneu" data-id="${b}"><input id="ct" aria-label="Nachricht" placeholder="Nachricht" autocomplete="off"><button class="ib" aria-label="Senden">${ic('flug',20)}</button></form>`}}
  if(a==='post'){const p=alle().find(x=>x.id===b);if(p){const k=Z.kom[p.id]||[];return {tab:'start',st:1,t:'Beitrag',z:'start',html:`${post(p,1)}<p class="lab">Kommentare</p>${k.length?k.map(c=>`<div class="kom"><strong>Du</strong>${esc(c)}</div>`).join(''):'<p class="klein" style="margin-top:0">Noch keine Kommentare.</p>'}
 <form class="komf" data-f="kom" data-id="${p.id}"><input id="ki" aria-label="Kommentar" placeholder="Kommentar schreiben" autocomplete="off"><button class="ib" aria-label="Senden">${ic('flug',20)}</button></form>`}}}
  if(a==='mitglied'){const m=M[+b];if(m)return {tab:'club',st:2,t:'Mitglied',z:'mitglieder',html:`<div class="profil">${avM(+b,'gr')}<h2 style="margin-top:8px">${m[0]}</h2><p>${m[1]}</p></div><div class="zu">${ic('schloss',20)}<span>Telefon und Mail siehst du, sobald du angemeldet bist.</span></div>`}}
@@ -395,7 +396,7 @@ const neu=()=>{const s=main.scrollTop,x=seite(akt);if(x){aktS=x;main.innerHTML=x
 const zeige=()=>{let h=location.hash.slice(1),x=seite(h);if(!x){h='start';x=seite(h)}
  if(x.st===0){weg=[h]}else if(rueck){}else if(weg[weg.length-2]===h){weg.pop()}else weg.push(h);rueck=false;
  const r=erst?0:x.st>stufe?1:x.st<stufe?-1:0;erst=false;akt=h;aktS=x;stufe=x.st;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('an',a.dataset.t===x.tab));
- zu();kopf();main.classList.toggle('chat',!!x.chat);main.innerHTML=x.html;main.scrollTop=x.chat?main.scrollHeight:0;
+ zu();kopf();main.classList.toggle('chat',!!x.chat);$('#toast').classList.toggle('hoch',!!x.chat);main.innerHTML=x.html;main.scrollTop=x.chat?main.scrollHeight:0;
  if(r&&!RM&&main.animate)main.animate([{opacity:0,transform:'translateX('+(r*22)+'px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.32,.72,0,1)'})};
 
 const AKT={
