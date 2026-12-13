@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script>(function(){var p=location.pathname;if(p==="/rt34"||p==="/rt34-app")location.replace(p+"/"+location.hash)})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>RT34 App</title>
+<style>
+@font-face{font-family:'Figtree';font-weight:400;font-display:swap;src:url(fonts/Figtree-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:600;font-display:swap;src:url(fonts/Figtree-600-latin.woff2) format('woff2')}
+/* Hell und ruhig: Weiss, Schwarz und das Rot aus dem Logo. Dunkel folgt dem Geraet. */
+:root{color-scheme:light;--bg:#fff;--fl:#f3f4f6;--ink:#111214;--leise:#646a73;--linie:#e7e9ec;--aussen:#eceef1;--rot:#d6202a;--rot-t:#c41d26;
+--eo:cubic-bezier(.23,1,.32,1);--ed:cubic-bezier(.32,.72,0,1);--f:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1012;--fl:#1a1c20;--ink:#f1f2f4;--leise:#9ba2ac;--linie:#282b31;--aussen:#050506;--rot-t:#ff6e68}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1012;--fl:#1a1c20;--ink:#f1f2f4;--leise:#9ba2ac;--linie:#282b31;--aussen:#050506;--rot-t:#ff6e68}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--aussen);color:var(--ink);font:16px/1.5 var(--f);overflow:hidden;-webkit-font-smoothing:antialiased}
+a,button,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rot-t);outline-offset:2px}
+#rahmen{height:100%;display:flex;justify-content:center;align-items:center;gap:56px}
+.seite{display:none}
+#app{position:relative;height:100%;width:100%;max-width:480px;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+@media(min-width:960px) and (min-height:640px){
+ #rahmen{padding:20px 32px}
+ .seite{display:block;max-width:360px}
+ #app{height:min(100%,860px);width:402px;flex:none;border-radius:44px;border:10px solid #111214;box-shadow:0 30px 80px rgba(0,0,0,.22)}
+}
+.seite img{width:72px;height:72px;border-radius:50%}
+.seite h1{font:600 40px/1.1 var(--f);margin:18px 0 10px;letter-spacing:-.02em}
+.seite p{color:var(--leise);font-size:17px;margin:0 0 12px}
+
+#kopf{display:flex;align-items:center;gap:6px;min-height:58px;padding:max(8px,env(safe-area-inset-top,0px)) 8px 8px 16px;border-bottom:1px solid var(--linie)}
+#kopf.tief{padding-left:4px}
+#kopf img{width:32px;height:32px;border-radius:50%;margin-right:6px}
+#kopf h1{flex:1;margin:0;font:600 18px/1.2 var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:var(--ink);text-decoration:none;padding:0;transition:transform 160ms var(--eo)}
+.ib:active{transform:scale(.92)}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 36px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--linie);background:var(--bg);padding:6px 8px max(6px,env(safe-area-inset-bottom,0px))}
+nav a{display:grid;justify-items:center;gap:3px;min-height:50px;padding:6px 0 4px;color:var(--leise);text-decoration:none;font:600 13px/1.1 var(--f);border-radius:12px;transition:transform 160ms var(--eo)}
+nav a:active{transform:scale(.94)}
+nav a.an{color:var(--ink)}
+nav a.an .voll{fill:currentColor}
+nav a img{width:24px;height:24px;border-radius:50%;opacity:.6}
+nav a.an img{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+
+h2{font:600 27px/1.15 var(--f);margin:2px 0 4px;letter-spacing:-.015em}
+.sub{color:var(--leise);margin:0 0 16px}
+.lab{font:600 14px/1.3 var(--f);color:var(--leise);margin:26px 0 8px}
+.klein{color:var(--leise);font-size:14px;line-height:1.45;margin:10px 0 0}
+.fuss{color:var(--leise);font-size:14px;text-align:center;margin:22px 0 0}
+.karte{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--fl);border:0;border-radius:16px;padding:14px;color:var(--ink);text-decoration:none;cursor:pointer;transition:transform 160ms var(--eo)}
+.karte:active{transform:scale(.98)}
+.dat{flex:none;width:50px;text-align:center;font:600 13px/1.2 var(--f);color:var(--rot-t)}
+.dat b{display:block;font:600 26px/1.05 var(--f);color:var(--ink);font-variant-numeric:tabular-nums}
+.mi{flex:1;display:block}
+.mi strong{display:block;font-weight:600;line-height:1.3}
+.mi small{display:block;color:var(--leise);font-size:14px;line-height:1.4}
+.pf{flex:none;color:var(--leise)}
+.liste{margin:0 -16px}
+.zeile{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 16px;border:0;border-bottom:1px solid var(--linie);background:none;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
+.zeile:active{background:var(--fl)}
+.liste .zeile:last-child{border-bottom:0}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--fl);display:grid;place-items:center;font:600 14px/1 var(--f);color:var(--leise)}
+.av.du{background:var(--rot);color:#fff}
+.av.gr{width:72px;height:72px;font-size:24px}
+.chip{flex:none;font:600 13px/1 var(--f);padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--bg);white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:14px;border:1px solid var(--linie);background:var(--bg);color:var(--ink);font:600 16px/1.2 var(--f);padding:10px 16px;cursor:pointer;text-decoration:none;text-align:center;transition:transform 160ms var(--eo)}
+.btn:active{transform:scale(.97)}
+.btn.haupt{background:var(--rot);border-color:var(--rot);color:#fff}
+.btn.an{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:default}
+.reihe{display:flex;gap:8px}
+.stapel{display:grid;gap:8px;margin-top:18px}
+.lnk{border:0;background:none;padding:0;color:var(--rot-t);font-weight:600;cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hinw{background:var(--fl);border-radius:16px;padding:14px 16px 6px;margin:0 0 4px}
+.hinw strong{display:block}.hinw span{display:block;color:var(--leise);font-size:15px;margin-top:2px}
+.fakten{display:grid;gap:14px;margin:18px 0 0}
+.fakt{display:flex;gap:14px;align-items:flex-start}
+.fakt svg{flex:none;color:var(--leise);margin-top:2px}
+.fakt small{display:block;color:var(--leise);font-size:14px}
+.titelbild{width:calc(100% + 32px);margin:-16px -16px 16px;aspect-ratio:16/10;object-fit:cover;display:block}
+.titelbild.logo{object-position:50% 42%}
+
+.neu{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 0 12px;border:0;border-bottom:1px solid var(--linie);background:none;color:var(--leise);text-align:left;cursor:pointer}
+.post{padding:16px 0 8px;border-bottom:1px solid var(--linie)}
+.post header{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.post p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.post .bild{width:100%;border-radius:14px;display:block;margin:0 0 10px;aspect-ratio:16/10;object-fit:cover}
+.anh{display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 12px;border-radius:12px;background:var(--fl);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;margin:0 0 10px}
+.anh>svg:first-child{color:var(--rot-t);flex:none}
+.anh span:not(.pf){flex:1}
+.akt{display:flex;gap:4px;margin:0 -10px}
+.ab{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;background:none;color:var(--leise);font:600 14px var(--f);cursor:pointer;border-radius:10px;text-decoration:none}
+.ab.an{color:var(--rot-t)}.ab.an svg{fill:currentColor}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:48px;text-align:left;padding:8px 14px;border-radius:12px;border:1px solid var(--linie);background:var(--bg);cursor:pointer;margin:0 0 8px;transition:transform 160ms var(--eo)}
+.opt:active{transform:scale(.98)}
+.opt.an{border-color:var(--ink);font-weight:600}
+.kom{background:var(--fl);border-radius:14px;padding:10px 14px;margin:0 0 8px}
+.kom strong{display:block;font-size:14px}
+input,textarea{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--linie);background:var(--bg);font:16px/1.4 var(--f);padding:12px 14px}
+textarea{resize:none;display:block}
+::placeholder{color:var(--leise)}
+.komf{display:flex;gap:8px;margin-top:12px}
+.komf .ib{background:var(--rot);color:#fff}
+.tage{margin:0;padding:0;list-style:none}
+.tage li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--linie)}
+.tage li:last-child{border-bottom:0}
+.tage b{font-weight:600;color:var(--rot-t);font-variant-numeric:tabular-nums}
+.tage small{display:block;color:var(--leise);font-size:14px}
+.pkt{margin:0;padding:0;list-style:none}
+.pkt li{padding:12px 0;border-bottom:1px solid var(--linie)}.pkt li:last-child{border-bottom:0}
+.zu{display:flex;gap:12px;align-items:flex-start;background:var(--fl);border-radius:16px;padding:14px 16px;color:var(--leise);margin-top:16px}
+.zu svg{flex:none;margin-top:2px}
+.profil{display:grid;justify-items:center;text-align:center;gap:4px;padding:8px 0 20px}
+.profil img{width:88px;height:88px;border-radius:50%;margin-bottom:8px}
+.profil h2{margin:0}.profil p{margin:0;color:var(--leise)}
+.wahlf{display:flex;align-items:center;gap:8px;color:var(--leise);font-size:14px}
+.datei{position:relative;overflow:hidden}
+.datei input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:0;padding:0}
+.vorschau{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:block;margin:10px 0 0}
+
+#sheet{position:absolute;inset:0;z-index:5;visibility:hidden;transition:visibility 0s 240ms}
+#sheet.auf{visibility:visible;transition:visibility 0s}
+#grund{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity 220ms ease}
+#sheet.auf #grund{opacity:1}
+#sh{position:absolute;left:0;right:0;bottom:0;max-height:90%;display:flex;flex-direction:column;background:var(--bg);border-radius:22px 22px 0 0;transform:translateY(100%);transition:transform 220ms var(--eo);will-change:transform}
+#sheet.auf #sh{transform:translateY(0);transition:transform 420ms var(--ed)}
+#griff{flex:none;height:28px;display:grid;place-items:center;touch-action:none;cursor:grab}
+#griff i{width:40px;height:5px;border-radius:3px;background:var(--linie)}
+#bin{overflow-y:auto;overscroll-behavior:contain;padding:4px 18px max(22px,env(safe-area-inset-bottom,0px))}
+#bin h3{font:600 21px/1.2 var(--f);margin:0 0 6px}
+#toast{position:absolute;left:16px;right:16px;bottom:84px;z-index:6;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font:600 15px/1.35 var(--f);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity 200ms ease,transform 260ms var(--eo)}
+#toast.an{opacity:1;transform:none}
+#intro{position:absolute;inset:0;z-index:8;background:var(--bg);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top,0px)) 24px max(24px,env(safe-area-inset-bottom,0px))}
+#intro .oben{display:flex;justify-content:flex-end;min-height:44px}
+.schritt{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px}
+.kreis{width:104px;height:104px;border-radius:50%;background:var(--fl);display:grid;place-items:center;color:var(--rot-t);margin-bottom:8px}
+.kreis img{width:104px;height:104px;border-radius:50%}
+.schritt h2{font-size:29px;margin:0}
+.schritt p{margin:0;color:var(--leise);font-size:17px;max-width:300px}
+.pkte{display:flex;justify-content:center;gap:8px;margin:0 0 20px}
+.pkte i{width:8px;height:8px;border-radius:50%;background:var(--linie)}.pkte i.an{background:var(--ink)}
+@media(hover:hover) and (pointer:fine){.zeile:hover,.ab:hover{background:var(--fl)}.btn:hover{border-color:var(--ink)}.btn.haupt:hover{border-color:var(--rot)}}
+@media(prefers-reduced-motion:reduce){#sh,#sheet.auf #sh{transition:opacity 150ms ease;transform:none}#sh{opacity:0}#sheet.auf #sh{opacity:1}.btn,.ib,.karte,.opt,nav a{transition:none}.btn:active,.ib:active,.karte:active,.opt:active,nav a:active{transform:none}}
+</style>
+</head>
+<body>
+<div id="rahmen">
+ <aside class="seite">
+  <img src="bilder/logo.png" alt="Logo Round Table 34">
+  <h1>RT34 App</h1>
+  <p>Ein Entwurf für unsere Club-App. Am Handy sieht sie aus wie rechts.</p>
+  <p>Drei Bereiche: Neues, Termine und Club. Schau dich um und stimm dann ab, ob wir das wollen.</p>
+ </aside>
+ <div id="app">
+  <header id="kopf"></header>
+  <main id="inhalt"></main>
+  <nav aria-label="Bereiche">
+   <a href="#start" data-t="start"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="voll" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Neues</a>
+   <a href="#termine" data-t="termine"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Termine</a>
+   <a href="#club" data-t="club"><img src="bilder/logo.png" alt="">Club</a>
+  </nav>
+  <div id="sheet"><div id="grund"></div><div id="sh" role="dialog" aria-modal="true"><div id="griff"><i></i></div><div id="bin"></div></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="intro" hidden></div>
+ </div>
+</div>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={zur:'M15 5l-7 7 7 7',vor:'M9 5l7 7-7 7',such:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',herz:'M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z',kom:'M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.3-4.6A8.5 8.5 0 1 1 21 11.5z',flug:'M21 3L3 10.5l7 2.5 2.5 7zM10 13l11-10',x:'M6 6l12 12M18 6L6 18',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',pin:'M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',leute:'M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M17 14c2.8.5 5 3 5 6',schloss:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',kamera:'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',ok:'M5 12l5 5 9-10',daumen:'M7 11v9H4v-9zM7 11l4-8c1.7 0 2.5 1.2 2.5 2.5V9h5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.3 20H7',home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',frage:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.5'};
+const ic=(n,g=22)=>`<svg width="${g}" height="${g}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const PF=`<span class="pf">${ic('vor',18)}</span>`;
+const WT=['So','Mo','Di','Mi','Do','Fr','Sa'],WTL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const D=s=>{const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+const heute=new Date();heute.setHours(0,0,0,0);
+const tage=s=>Math.round((D(s)-heute)/864e5);
+const kurz=s=>{const x=D(s);return x.getDate()+'. '+MO[x.getMonth()]};
+const lang=s=>{const x=D(s);return WTL[x.getDay()]+', '+x.getDate()+'. '+MO[x.getMonth()]+' '+x.getFullYear()};
+const p2=n=>String(n).padStart(2,'0');
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+const av=(n,k='')=>`<span class="av ${k}">${esc(ini(n))}</span>`;
+const EIGEN=typeof window!=='undefined'&&!window.claude;
+const RM=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let Z={};try{Z=JSON.parse(localStorage.getItem('rt34v4')||'{}')||{}}catch(e){Z={}}
+['zu','mag','wahl','kom'].forEach(k=>{if(!Z[k]||typeof Z[k]!=='object'||Array.isArray(Z[k]))Z[k]={}});
+if(!Array.isArray(Z.posts))Z.posts=[];
+const sichern=()=>{try{localStorage.setItem('rt34v4',JSON.stringify(Z))}catch(e){}};
+
+/* Termine: Google Kalender "Meetings" des Clubs, Stand 13.12.2026 */
+const ZW='Gasthof Hotel Zweimüller, Stadtplatz 4, 4710 Grieskirchen';
+const T=[
+{id:'start',d:'2026-09-12',z:'14:00',t:'Startmeeting'},
+{id:'m1',d:'2026-09-16',z:'19:30',t:'1. Meeting',o:ZW},
+{id:'hym',d:'2026-10-01',b:'2026-10-04',t:'HYM RTA',o:'Kufstein',i:'Halbjahresmeeting von Round Table Austria.'},
+{id:'m2',d:'2026-10-01',z:'19:30',t:'2. Meeting',o:ZW},
+{id:'m3',d:'2026-10-15',z:'19:00',t:'3. Meeting',i:'Auswärtsmeeting mit Damen und Ladies Circle.'},
+{id:'m4',d:'2026-11-05',z:'19:30',t:'4. Meeting',o:ZW},
+{id:'m5',d:'2026-11-19',z:'19:30',t:'5. Meeting',o:ZW,i:'Damenmeeting.'},
+{id:'m6',d:'2026-12-03',z:'19:30',t:'6. Meeting',o:ZW},
+{id:'xmas',d:'2026-12-12',z:'19:00',t:'Weihnachtsfeier'},
+{id:'punsch',d:'2026-12-20',b:'2026-12-23',t:'Punschstand',o:'Grieskirchen',e:'punsch'},
+{id:'m7',d:'2027-01-14',z:'19:30',t:'7. Meeting',o:ZW,i:'RT Wels hat seinen Besuch angekündigt.'},
+{id:'ball',d:'2027-01-16',t:'Stadtball Ried',o:'Ried im Innkreis',i:'Ein Tisch ist für uns reserviert.'},
+{id:'m8',d:'2027-01-28',z:'19:30',t:'8. Meeting',o:ZW},
+{id:'m9',d:'2027-02-11',z:'19:30',t:'9. Meeting',o:ZW},
+{id:'m10',d:'2027-02-25',z:'19:30',t:'10. Meeting',o:ZW},
+{id:'ski',d:'2027-03-04',b:'2027-03-06',t:'Skimeeting 2027',o:'Saalbach Hinterglemm',e:'ski'},
+{id:'m11',d:'2027-03-11',z:'19:30',t:'11. Meeting',o:ZW},
+{id:'m12',d:'2027-04-01',z:'19:30',t:'12. Meeting',o:ZW},
+{id:'m13',d:'2027-04-15',z:'19:30',t:'13. Meeting',o:ZW},
+{id:'m14',d:'2027-05-13',z:'19:30',t:'14. Meeting',o:ZW},
+{id:'agm',d:'2027-05-21',b:'2027-05-23',t:'AGM RTA',i:'Jahreshauptversammlung von Round Table Austria.'},
+{id:'reise',d:'2027-05-27',b:'2027-05-30',t:'Clubreise 2027',o:'Saalbach Hinterglemm',e:'reise'},
+{id:'golf',d:'2027-06-12',t:'Golfturnier 2027',o:'Golfclub Maria Theresia, Haag am Hausruck',e:'golf'},
+{id:'gv',d:'2027-06-17',z:'19:30',t:'Generalversammlung',o:ZW},
+{id:'ueb',d:'2027-07-03',t:'Übergabemeeting',o:ZW}
+];
+/* Events: je Event eine Seite, die Einzelheiten liegen eine Ebene tiefer */
+const E={
+ski:{t:'Skimeeting 2027',bild:'saalbach.jpg',alt:'Karte von Saalbach Hinterglemm mit unserer Skiroute in Rot',kurz:'Zwei Skitage und ein Chalet direkt an der Piste.',teile:[['programm','Programm','Donnerstag bis Samstag'],['dabei','Wer ist dabei','14 Tabler'],['wissen','Gut zu wissen','Anreise, Chalet, Liftkarte']]},
+reise:{t:'Clubreise 2027',kurz:'Vier Tage mit Familie in Saalbach Hinterglemm.',teile:[['programm','Programm','Donnerstag bis Sonntag'],['wissen','Gut zu wissen','Hotel und Anmeldung']]},
+golf:{t:'Golfturnier 2027',bild:'golf.png',logo:1,alt:'Turnierlogo mit dem Rad von Round Table 34',kurz:'Unser Charity-Turnier im Golfclub Maria Theresia.',teile:[['wissen','Gut zu wissen','Ort und Termin']]},
+punsch:{t:'Punschstand',kurz:'Unser Dienst am gemeinsamen Punschstand der Serviceclubs.',teile:[['wissen','Gut zu wissen','Wann und wo']]}
+};
+const PROG={
+ski:[['Donnerstag, 4. März',[['7:00','Abfahrt in Grieskirchen','Am besten schon in Skikleidung'],['10:00','Erste Gondel','Reiterkogel und Zwölferkogel'],['13:00','Mittag auf der Wieseralm',''],['15:45','Après im Schwarzacher',''],['20:00','Abendessen im Jennerwein','']]],['Freitag, 5. März',[['10:00','Über den Reiterkogel nach Saalbach',''],['13:30','Montana Royal','Mittagessen auf der Terrasse'],['20:00',"Abendessen im s'Wirtshaus",'']]],['Samstag, 6. März',[['10:00','Check-out','Danach Badehaus oder Heimfahrt']]]],
+reise:[['Donnerstag, 27. Mai',[['15:00','Anreise','Spaziergang und gemeinsames Abendessen']]],['Freitag, 28. Mai',[['10:00','Montelino Erlebnisalm','Am Nachmittag Bergbauernhof']]],['Samstag, 29. Mai',[['10:00','Erlebnisweg am Kohlmais','Am Nachmittag Wanderung zum Talschluss']]],['Sonntag, 30. Mai',[['9:00','Frühstück und Heimreise','']]]]
+};
+const WISSEN={
+ski:['Abfahrt am Donnerstag um 7:00 in Grieskirchen.','Wir wohnen im Bachgut Jagdhaus-Chalet in Hinterglemm, mit Sauna und Badehaus.','Die Liftkarte für zwei Tage kauft jeder selbst.','Check-out ist am Samstag bis 10:00.'],
+reise:['Familienhotel mit Pool, Bergbauernhof und Spielplatz.','Frühstück, Jause und Abendessen sind dabei.','Angemeldet wird beim Sekretär.'],
+golf:['Samstag, 12. Juni 2027.','Golfclub Maria Theresia in Haag am Hausruck.','Es ist unser Charity-Turnier.'],
+punsch:['Sonntag, 20. bis Mittwoch, 23. Dezember 2026.','In Grieskirchen, gemeinsam mit den anderen Serviceclubs.','Komm vorbei und bring Freunde mit.']
+};
+const ZU={ski:'Kosten, Zimmer und Namen stehen hier, sobald du angemeldet bist.',reise:'Preise stehen hier, sobald du angemeldet bist.',punsch:'Die Diensteinteilung siehst du, sobald du angemeldet bist.'};
+/* Mitglieder und Ämter laut rt34.at */
+const M=[['Robin Aigner','Kassaprüfer'],['Matthias Baumgartner','Vizepräsident',1],['Nico Holzberger','Kassaprüfer'],['Norbert Kaszuba','Aufnahmeausschuss'],['Raimund Kröswang','Ehrenmitglied'],['Reinhard Niedermayer','Aufnahmeausschuss'],['Gerald Nußbichler','Ehrenmitglied'],['Thomas Pachner','Mitglied'],['Alexander Pamminger','IRO'],['Georg Pöttinger','Pastpräsident',1],['Johannes Ragailler','Präsident',1],['Georg Rizy','Mitglied'],['Thomas Rosner','Fotograf'],['Julius Schneitler','Ehrenmitglied'],['Rainer Sickinger','Sekretär',1],['Herbert Strassl','Ehrenpräsident'],['Stefan Wagner','Mitglied'],['Florian Waldenberger','Webmaster'],['Markus Weissenböck','Clubmaster'],['Martin Wernhart','Kassaprüfer'],['Alexander Wiesinger','Schatzmeister',1],['Robert Wurm','Mitglied']];
+const DOK=[['d5','Protokoll 5. Meeting','2026-11-19','Protokolle'],['d4','Protokoll 4. Meeting','2026-11-05','Protokolle'],['d2','Protokoll 2. Meeting','2026-10-01','Protokolle'],['d1','Protokoll 1. Meeting','2026-09-16','Protokolle'],['a6','Agenda 6. Meeting','2026-12-03','Agenden'],['r1','Präsentation Clubreise 2027','2026-11-25','Events'],['r2','Handout Skimeeting 2027','2026-11-10','Events'],['r3','Sponsorenmappe Golfturnier','2026-04-13','Events']];
+/* Beispielbeiträge: ohne Namen, nur mit Amt */
+const P=[
+{id:'p6',wer:'Sekretär',d:'2026-12-02',x:'Das Protokoll vom 5. Meeting ist online.',dok:'d5'},
+{id:'p5',wer:'Skimeeting-Team',d:'2026-12-02',x:'Skimeeting ist fix: Saalbach Hinterglemm, 4. bis 6. März. Programm und Infos stehen beim Event.',bild:'saalbach.jpg',alt:'Karte von Saalbach Hinterglemm mit unserer Skiroute in Rot',ev:'ski'},
+{id:'p4',wer:'Skimeeting-Team',d:'2026-12-02',x:'Wann starten wir am Freitag auf die Piste?',wahl:['9:30, mit einer Extra-Runde','10:00, gemütlich']},
+{id:'p3',wer:'Sekretär',d:'2026-11-25',x:'Clubreise 2027: Ende Mai geht es mit Familie nach Saalbach Hinterglemm.',ev:'reise'},
+{id:'p2',wer:'Vorstand',d:'2026-11-17',x:'Punschstand vom 20. bis 23. Dezember. Kommt vorbei!',ev:'punsch'},
+{id:'p1',wer:'Servino-Team',d:'2026-11-05',x:'Servino ist da: Rotwein, Weißwein und Frizzante für den guten Zweck.'}
+];
+
+let sM='',sS='',nFoto=null,iS=0,bf=null,tt=0,weg=[],rueck=false,stufe=0,erst=true;
+const FL=[];
+const alle=()=>[...FL,...Z.posts,...P];
+const kommend=()=>T.filter(t=>tage(t.b||t.d)>=0);
+const zeitraum=t=>{const a=D(t.d);if(!t.b)return lang(t.d)+(t.z?', '+t.z+' Uhr':'');const b=D(t.b);return a.getMonth()===b.getMonth()?a.getDate()+'. bis '+b.getDate()+'. '+MO[b.getMonth()]+' '+b.getFullYear():kurz(t.d)+' bis '+kurz(t.b)+' '+b.getFullYear()};
+const ziel=t=>t.e?'event-'+t.e:'termin-'+t.id;
+const datBlock=t=>{const x=D(t.d);return `<span class="dat"><b>${x.getDate()}</b>${MO[x.getMonth()].slice(0,3)}</span>`};
+const untertitel=t=>[t.b?'bis '+kurz(t.b):WT[D(t.d).getDay()]+(t.z?', '+t.z+' Uhr':''),t.o?t.o.split(',')[0]:''].filter(Boolean).join(' · ');
+const terminKarte=t=>`<a class="karte" href="#${ziel(t)}">${datBlock(t)}<span class="mi"><strong>${t.t}</strong><small>${untertitel(t)}</small></span>${PF}</a>`;
+const terminZeile=t=>`<a class="zeile" href="#${ziel(t)}">${datBlock(t)}<span class="mi"><strong>${t.t}</strong><small>${untertitel(t)}</small></span>${Z.zu[t.id]==='ja'?'<span class="chip">Dabei</span>':''}${PF}</a>`;
+const dabei=id=>`<p class="lab">Bist du dabei?</p><div class="reihe"><button class="btn ${Z.zu[id]==='ja'?'an':''}" data-a="zu" data-id="${id}" data-w="ja">Ja</button><button class="btn ${Z.zu[id]==='nein'?'an':''}" data-a="zu" data-id="${id}" data-w="nein">Nein</button></div><p class="klein">Im Entwurf bleibt deine Antwort auf deinem Handy.</p>`;
+const umfrage=p=>p.wahl.map((o,i)=>`<button class="opt ${Z.wahl[p.id]===i?'an':''}" data-a="wahl" data-id="${p.id}" data-i="${i}"><span>${esc(o)}</span>${Z.wahl[p.id]===i?ic('ok',18):''}</button>`).join('');
+const post=(p,voll)=>{const n=(Z.kom[p.id]||[]).length,d=p.dok&&DOK.find(x=>x[0]===p.dok);
+return `<article class="post"><header>${av(p.wer,p.eigen?'du':'')}<div class="mi"><strong>${esc(p.wer)}</strong><small>${kurz(p.d)}</small></div>${p.eigen?`<button class="ib" data-a="loesch" data-id="${p.id}" aria-label="Beitrag löschen">${ic('x',18)}</button>`:''}</header>
+${p.x?`<p>${esc(p.x)}</p>`:''}${p.bild?`<img class="bild" src="${p.bild.indexOf('blob:')===0?p.bild:'bilder/'+p.bild}" alt="${esc(p.alt||'Foto')}" loading="lazy">`:''}${p.wahl?umfrage(p):''}
+${d?`<a class="anh" href="#dok-${d[0]}">${ic('doc',20)}<span>${d[1]}</span>${PF}</a>`:''}${p.ev?`<a class="anh" href="#event-${p.ev}">${ic('cal',20)}<span>${E[p.ev].t}</span>${PF}</a>`:''}
+<div class="akt"><button class="ab ${Z.mag[p.id]?'an':''}" data-a="mag" data-id="${p.id}" aria-pressed="${!!Z.mag[p.id]}">${ic('herz',20)}<span>${Z.mag[p.id]?'Gefällt dir':'Gefällt mir'}</span></button>${voll?'':`<a class="ab" href="#post-${p.id}">${ic('kom',20)}<span>${n?n+(n===1?' Kommentar':' Kommentare'):'Kommentieren'}</span></a>`}</div></article>`};
+
+/* Kalender */
+const ymd=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate());
+const zeiten=t=>{const a=D(t.d);if(t.z){const z=t.z.split(':').map(Number),s=new Date(a.getFullYear(),a.getMonth(),a.getDate(),z[0],z[1]),e=new Date(s.getTime()+162e5);return [ymd(s)+'T'+p2(s.getHours())+p2(s.getMinutes())+'00',ymd(e)+'T'+p2(e.getHours())+p2(e.getMinutes())+'00',1]}const e=D(t.b||t.d);e.setDate(e.getDate()+1);return [ymd(a),ymd(e),0]};
+const gcal=t=>{const z=zeiten(t);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('RT34 - '+t.t)+'&dates='+z[0]+'/'+z[1]+(z[2]?'&ctz=Europe/Vienna':'')+(t.o?'&location='+encodeURIComponent(t.o):'')+(t.i?'&details='+encodeURIComponent(t.i):'')};
+const icsT=s=>String(s).replace(/([,;\\])/g,'\\$1');
+const ics=l=>{const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RT34 Grieskirchen//RT34 App//DE','CALSCALE:GREGORIAN','X-WR-CALNAME:Round Table 34','BEGIN:VTIMEZONE','TZID:Europe/Vienna','BEGIN:DAYLIGHT','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','END:STANDARD','END:VTIMEZONE'].concat(...l.map(t=>{const z=zeiten(t);return ['BEGIN:VEVENT','UID:'+t.id+'-2026-27@rt34.at','DTSTAMP:'+st,(z[2]?'DTSTART;TZID=Europe/Vienna:':'DTSTART;VALUE=DATE:')+z[0],(z[2]?'DTEND;TZID=Europe/Vienna:':'DTEND;VALUE=DATE:')+z[1],'SUMMARY:'+icsT('RT34 - '+t.t)].concat(t.o?['LOCATION:'+icsT(t.o)]:[],t.i?['DESCRIPTION:'+icsT(t.i)]:[],['END:VEVENT'])}),['END:VCALENDAR']).join('\r\n')};
+const wa=s=>'https://wa.me/?text='+encodeURIComponent(s);
+
+/* Suche: Treffer in Terminen, Mitgliedern, Dokumenten und ein paar feste Antworten */
+const fakten=()=>{const m=T.find(t=>t.z&&/Meeting/.test(t.t)&&tage(t.d)>=0);return [m&&['Nächstes Meeting',m.t+' am '+lang(m.d)+' um '+m.z+' Uhr, '+(m.o||'').split(',')[0]+'.','meeting sitzung treffen nächste nächstes wann'],['Skimeeting','4. bis 6. März 2027 in Saalbach Hinterglemm.','skimeeting ski saalbach'],['Clubreise','27. bis 30. Mai 2027 nach Saalbach Hinterglemm, mit Familie.','clubreise reise familie'],['Golfturnier','Samstag, 12. Juni 2027, Golfclub Maria Theresia in Haag am Hausruck.','golfturnier golf turnier'],['Clublokal',ZW+'. Meetings beginnen um 19:30 Uhr.','clublokal lokal zweimüller treffpunkt'],['Vorstand',M.filter(x=>x[2]).map(x=>x[1]+' '+x[0]).join(', ')+'.','vorstand präsident sekretär schatzmeister vizepräsident']].filter(Boolean)};
+const treffer=()=>{const q=sS.trim().toLowerCase();if(q.length<2)return `<p class="lab">Probier zum Beispiel</p><div class="stapel" style="margin-top:0">${['Nächstes Meeting','Skimeeting','Vorstand'].map(x=>`<button class="btn" data-a="tipp" data-q="${x}">${x}</button>`).join('')}</div>`;
+ const ws=q.split(/\s+/).filter(w=>w.length>2),hat=s=>{s=s.toLowerCase();return s.includes(q)||ws.some(w=>s.includes(w))},f=fakten().filter(x=>(x[0]+' '+x[2]).toLowerCase().split(' ').some(k=>k===q||ws.some(w=>k.indexOf(w)===0))),t=kommend().filter(x=>hat(x.t+' '+(x.o||''))).slice(0,4),m=M.filter(x=>hat(x[0]+' '+x[1])).slice(0,5),d=DOK.filter(x=>hat(x[1])).slice(0,4);
+ return (f.map(x=>`<div class="kom" style="margin-top:12px"><strong>${x[0]}</strong>${x[1]}</div>`).join('')+(t.length?`<p class="lab">Termine</p><div class="liste">${t.map(terminZeile).join('')}</div>`:'')+(m.length?`<p class="lab">Mitglieder</p><div class="liste">${m.map(mitZeile).join('')}</div>`:'')+(d.length?`<p class="lab">Dokumente</p><div class="liste">${d.map(dokZeile).join('')}</div>`:''))||'<p class="klein" style="margin-top:16px">Dazu habe ich nichts gefunden.</p>'};
+const mitZeile=m=>`<a class="zeile" href="#mitglied-${M.indexOf(m)}">${av(m[0])}<span class="mi"><strong>${m[0]}</strong><small>${m[1]}</small></span>${PF}</a>`;
+const dokZeile=d=>`<a class="zeile" href="#dok-${d[0]}"><span class="av">${ic('doc',20)}</span><span class="mi"><strong>${d[1]}</strong><small>${kurz(d[2])} ${D(d[2]).getFullYear()}</small></span>${PF}</a>`;
+const mitListe=()=>{const q=sM.toLowerCase(),l=M.filter(m=>!q||(m[0]+' '+m[1]).toLowerCase().includes(q));return l.length?l.map(mitZeile).join(''):'<p class="klein" style="padding:0 16px">Niemand gefunden.</p>'};
+
+/* Seiten: jede gibt Titel, Rückweg und Inhalt. Stufe 0 sind die drei Bereiche. */
+const seite=h=>{
+ if(h==='start'){const n=kommend()[0];return {tab:'start',st:0,html:`${Z.stimme?'':`<div class="hinw"><strong>Das ist ein Entwurf für unsere Club-App.</strong><span>Schau dich in Ruhe um. Danach kannst du sagen, ob wir das wollen.</span><button class="lnk" data-a="stimm">Zur Abstimmung</button></div>`}
+${n?`<p class="lab" ${Z.stimme?'style="margin-top:0"':''}>Als Nächstes</p>${terminKarte(n)}`:''}
+<p class="lab">Neues</p><button class="neu" data-a="schreib">${av('Du','du')}<span>Was gibt's Neues?</span></button>${alle().map(p=>post(p)).join('')}
+<p class="fuss">Das sind Beispielbeiträge.</p>`}}
+ if(h==='termine'){const k=kommend(),alt=T.filter(t=>tage(t.b||t.d)<0).reverse();let mo='';return {tab:'termine',st:0,html:`<h2>Termine</h2><p class="sub">Tipp einen Termin an, dann siehst du mehr.</p>
+${k.map(t=>{const x=D(t.d),m=MO[x.getMonth()]+' '+x.getFullYear(),kopf=m!==mo?(mo?'</div>':'')+`<p class="lab">${m}</p><div class="liste">`:'';mo=m;return kopf+terminZeile(t)}).join('')}</div>
+<div class="stapel"><button class="btn" data-a="kal" data-id="alle">${ic('cal',20)}Alle Termine in meinen Kalender</button></div>
+${alt.length?`<details><summary class="lab" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Vergangene Termine anzeigen</summary><div class="liste">${alt.map(terminZeile).join('')}</div></details>`:''}`}}
+ if(h==='club')return {tab:'club',st:0,html:`<div class="profil"><img src="bilder/logo.png" alt="Logo Round Table 34"><h2>Round Table 34</h2><p>Grieskirchen</p></div>
+<div class="liste">${[['mitglieder','leute','Mitglieder',M.length+' Tabler'],['dokumente','doc','Dokumente','Protokolle, Agenden, Unterlagen'],['ueber','info','Über Round Table','Wer wir sind']].map(r=>`<a class="zeile" href="#${r[0]}"><span class="av">${ic(r[1],20)}</span><span class="mi"><strong>${r[2]}</strong><small>${r[3]}</small></span>${PF}</a>`).join('')}</div>
+<p class="lab">Dieser Entwurf</p><div class="liste"><button class="zeile" data-a="stimm"><span class="av">${ic('daumen',20)}</span><span class="mi"><strong>Abstimmen</strong><small>${Z.stimme?'Deine Stimme: '+(Z.stimme==='ja'?'dafür':'dagegen'):'Wollen wir diese App?'}</small></span>${PF}</button><button class="zeile" data-a="intro"><span class="av">${ic('frage',20)}</span><span class="mi"><strong>So funktioniert die App</strong><small>Kurze Einführung in drei Schritten</small></span>${PF}</button></div>`};
+ if(h==='mitglieder')return {tab:'club',st:1,t:'Mitglieder',z:'club',html:`<input id="suche-mit" type="search" aria-label="Mitglied suchen" placeholder="Name oder Amt suchen" value="${esc(sM)}" autocomplete="off" style="margin-bottom:8px"><div class="liste" id="liste-mit">${mitListe()}</div>`};
+ if(h==='dokumente'){let g='';return {tab:'club',st:1,t:'Dokumente',z:'club',html:DOK.map(d=>{const kopf=d[3]!==g?(g?'</div>':'')+`<p class="lab" ${g?'':'style="margin-top:0"'}>${d[3]}</p><div class="liste">`:'';g=d[3];return kopf+dokZeile(d)}).join('')+'</div>'}}
+ if(h==='ueber')return {tab:'club',st:1,t:'Über Round Table',z:'club',html:`<h2>Adopt, adapt, improve</h2><p class="sub">Gute Ideen annehmen, anpassen und verbessern.</p>
+<p>Round Table ist ein Club junger Männer zwischen 18 und 40 Jahren. Wir fördern Freundschaft und das gesellschaftliche Leben am Wohnort und helfen mit Serviceaktivitäten Menschen in Not.</p>
+<p>Der erste Round Table wurde am 14. März 1927 in Norwich in England gegründet. In Österreich gibt es 50 Tische, der 34. ist Grieskirchen.</p>
+<div class="stapel"><a class="btn" href="https://www.rt34.at" target="_blank" rel="noopener">rt34.at öffnen</a></div>`};
+ const i=h.indexOf('-'),a=h.slice(0,i),b=h.slice(i+1);
+ if(a==='termin'){const t=T.find(x=>x.id===b);if(t&&!t.e)return {tab:'termine',st:1,t:'Termin',z:'termine',html:`<h2>${t.t}</h2><p class="sub">${zeitraum(t)}</p>
+<div class="fakten">${t.o?`<div class="fakt">${ic('pin',22)}<div>${t.o.split(',')[0]}${t.o.includes(',')?`<small>${t.o.split(',').slice(1).join(',').trim()}</small>`:''}</div></div>`:''}${t.i?`<div class="fakt">${ic('info',22)}<div>${t.i}</div></div>`:''}</div>
+${tage(t.b||t.d)<0?'<p class="klein">Dieser Termin ist vorbei.</p>':`<div class="stapel"><button class="btn haupt" data-a="kal" data-id="${t.id}">${ic('cal',20)}In meinen Kalender</button>${t.o&&t.o.includes(',')?`<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(t.o)}" target="_blank" rel="noopener">${ic('pin',20)}Route</a>`:''}</div>${dabei(t.id)}`}`}}
+ if(a==='event'){const j=b.indexOf('-'),id=j<0?b:b.slice(0,j),sub=j<0?'':b.slice(j+1),e=E[id],t=T.find(x=>x.e===id);
+  if(e&&t&&!sub)return {tab:'termine',st:1,t:'Event',z:'termine',html:`${e.bild?`<img class="titelbild ${e.logo?'logo':''}" src="bilder/${e.bild}" alt="${e.alt}">`:''}<h2>${e.t}</h2><p class="sub">${zeitraum(t)}${t.o?' · '+t.o.split(',')[0]:''}</p><p style="margin:0">${e.kurz}</p>
+<div class="liste" style="margin-top:18px;border-top:1px solid var(--linie)">${e.teile.map(x=>`<a class="zeile" href="#event-${id}-${x[0]}"><span class="mi"><strong>${x[1]}</strong><small>${x[2]}</small></span>${PF}</a>`).join('')}</div>
+${tage(t.b||t.d)<0?'':`<div class="stapel"><button class="btn haupt" data-a="kal" data-id="${t.id}">${ic('cal',20)}In meinen Kalender</button></div>${dabei(t.id)}`}`};
+  const tl=e&&e.teile.find(x=>x[0]===sub);
+  if(tl&&sub==='programm')return {tab:'termine',st:2,t:'Programm',z:'event-'+id,html:PROG[id].map((g,n)=>`<p class="lab" ${n?'':'style="margin-top:0"'}>${g[0]}</p><ul class="tage">${g[1].map(s=>`<li><b>${s[0]}</b><div>${s[1]}${s[2]?`<small>${s[2]}</small>`:''}</div></li>`).join('')}</ul>`).join('')};
+  if(tl&&sub==='dabei')return {tab:'termine',st:2,t:'Wer ist dabei',z:'event-'+id,html:`<h2>14 Tabler</h2><p class="sub">12 schlafen im Chalet, 2 organisieren ihr Bett selbst.</p><div class="zu">${ic('schloss',20)}<span>Die Namen siehst du, sobald du angemeldet bist.</span></div>`};
+  if(tl&&sub==='wissen')return {tab:'termine',st:2,t:'Gut zu wissen',z:'event-'+id,html:`<ul class="pkt">${WISSEN[id].map(x=>`<li>${x}</li>`).join('')}</ul>${ZU[id]?`<div class="zu">${ic('schloss',20)}<span>${ZU[id]}</span></div>`:''}`}}
+ if(a==='post'){const p=alle().find(x=>x.id===b);if(p){const k=Z.kom[p.id]||[];return {tab:'start',st:1,t:'Beitrag',z:'start',html:`${post(p,1)}<p class="lab">Kommentare</p>${k.length?k.map(c=>`<div class="kom"><strong>Du</strong>${esc(c)}</div>`).join(''):'<p class="klein" style="margin-top:0">Noch keine Kommentare.</p>'}
+<form class="komf" data-f="kom" data-id="${p.id}"><input id="ki" aria-label="Kommentar" placeholder="Kommentar schreiben" autocomplete="off"><button class="ib" aria-label="Senden">${ic('flug',20)}</button></form>`}}}
+ if(a==='mitglied'){const m=M[+b];if(m)return {tab:'club',st:2,t:'Mitglied',z:'mitglieder',html:`<div class="profil">${av(m[0],'gr')}<h2 style="margin-top:8px">${m[0]}</h2><p>${m[1]}</p></div><div class="zu">${ic('schloss',20)}<span>Telefon und Mail siehst du, sobald du angemeldet bist.</span></div>`}}
+ if(a==='dok'){const d=DOK.find(x=>x[0]===b);if(d)return {tab:'club',st:2,t:'Dokument',z:'dokumente',html:`<div class="profil"><span class="av gr">${ic('doc',30)}</span><h2 style="margin-top:8px">${d[1]}</h2><p>${lang(d[2])}</p></div><div class="zu">${ic('schloss',20)}<span>Im Entwurf ist kein Dokument hinterlegt. In der App öffnet sich hier das PDF, sichtbar nur für Mitglieder.</span></div>`}}
+ return null};
+
+/* Blätter */
+const zuKnopf='<button class="btn" data-a="schliessen">Schließen</button>';
+const kalBlatt=id=>{const t=id==='alle'?null:T.find(x=>x.id===id),datei=EIGEN?`<a class="btn haupt" href="kalender/${id}.ics">Apple Kalender oder Outlook</a>`:DL?`<button class="btn haupt" data-a="ical" data-id="${id}">Kalenderdatei speichern</button>`:'';
+ return `<h3>${t?'In meinen Kalender':'Alle Termine in meinen Kalender'}</h3><p class="klein" style="margin:0 0 4px">${t?esc(t.t)+', '+zeitraum(t):kommend().length+' kommende Termine als eine Kalenderdatei'}</p><div class="stapel">${datei}${t?`<a class="btn ${datei?'':'haupt'}" href="${esc(gcal(t))}" target="_blank" rel="noopener">Google Kalender</a>`:''}${zuKnopf}</div>${!t&&!datei?'<p class="klein">In dieser Ansicht geht es nur einzeln: Tipp einen Termin an und wähl Google Kalender.</p>':''}`};
+const schreibBlatt=()=>`<h3>Neuer Beitrag</h3><form data-f="neu"><textarea id="n-text" rows="4" aria-label="Dein Beitrag" placeholder="Was gibt's Neues?"></textarea><span id="n-vor"></span>
+<div class="stapel"><label class="btn datei">${ic('kamera',20)}<span id="n-fl">Foto dazu</span><input id="n-foto" type="file" accept="image/*" aria-label="Foto auswählen"></label><button class="btn haupt">Posten</button></div></form>`;
+const stimmBlatt=()=>{const s=Z.stimme,txt='RT34 App: Ich bin '+(s==='ja'?'dafür':'dagegen')+'.'+(Z.stimmtext?' '+Z.stimmtext:'');return `<h3>Wollen wir diese App für unseren Tisch?</h3><p class="klein" style="margin:0">Deine ehrliche Meinung zählt. Beides ist in Ordnung.</p>
+<div class="stapel"><button class="btn ${s==='ja'?'an':''}" data-a="stimme" data-w="ja">Ja, will ich</button><button class="btn ${s==='nein'?'an':''}" data-a="stimme" data-w="nein">Nein, brauch ich nicht</button></div>
+${s?`<p class="lab">Magst du noch etwas dazu sagen?</p><input id="stimmtext" aria-label="Anmerkung" placeholder="Zum Beispiel: Was fehlt dir?" value="${esc(Z.stimmtext||'')}" autocomplete="off">
+<div class="stapel"><a class="btn haupt" id="stimmlink" href="${esc(wa(txt))}" target="_blank" rel="noopener">Antwort per WhatsApp senden</a>${zuKnopf}</div><p class="klein">WhatsApp öffnet sich mit deiner Antwort. Schick sie in den Clubchat.</p>`:''}`};
+const suchBlatt=()=>`<h3>Suchen</h3><input id="suchfeld" type="search" aria-label="Suchen" placeholder="Termin, Name oder Dokument" value="${esc(sS)}" autocomplete="off"><div id="suchtreffer">${treffer()}</div>`;
+const SCHRITTE=[['logo','Servus am Tisch','Das ist ein Entwurf für unsere Club-App. In drei Schritten zeigen wir dir, wie sie geht.'],['home','Neues','Alles, was am Tisch passiert, an einem Ort. So wie du es von Instagram oder Facebook kennst.'],['cal','Termine','Meetings und Events auf einen Blick. Ein Tipp, und der Termin steht in deinem Kalender.'],['daumen','Deine Meinung','Schau dich um. Am Ende kannst du abstimmen, ob wir das wollen.']];
+const introZeig=()=>{const s=SCHRITTE[iS],l=iS===SCHRITTE.length-1,e=$('#intro');e.hidden=false;e.innerHTML=`<div class="oben">${l?'':'<button class="lnk" data-a="introzu">Überspringen</button>'}</div><div class="schritt"><span class="kreis">${s[0]==='logo'?'<img src="bilder/logo.png" alt="">':ic(s[0],44)}</span><h2>${s[1]}</h2><p>${s[2]}</p></div><div class="pkte">${SCHRITTE.map((x,i)=>`<i class="${i===iS?'an':''}"></i>`).join('')}</div><button class="btn haupt" data-a="${l?'introzu':'introweiter'}">${l?"Los geht's":'Weiter'}</button>`};
+
+const main=$('#inhalt'),sheet=$('#sheet'),sh=$('#sh');let DL=null,akt='start',aktS=null;
+try{if(typeof window!=='undefined'&&window.claude&&window.claude.use)window.claude.use('downloads').then(x=>{DL=x||null},()=>{})}catch(e){}
+const blatt=f=>{bf=f;$('#bin').innerHTML=f();$('#bin').scrollTop=0;sheet.classList.add('auf')};
+const zu=()=>{bf=null;sheet.classList.remove('auf')};
+const toast=s=>{const e=$('#toast');e.textContent=s;e.classList.add('an');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('an'),3200)};
+const kopf=()=>{const k=$('#kopf');k.classList.toggle('tief',!!aktS.z);k.innerHTML=aktS.z?`<button class="ib" data-a="zurueck" aria-label="Zurück">${ic('zur',24)}</button><h1>${aktS.t}</h1>`:`<img src="bilder/logo.png" alt=""><h1>Round Table 34</h1><button class="ib" data-a="suche" aria-label="Suchen">${ic('such',22)}</button>`};
+const neu=()=>{const s=main.scrollTop,x=seite(akt);if(x){aktS=x;main.innerHTML=x.html}main.scrollTop=s;if(bf)$('#bin').innerHTML=bf()};
+const zeige=()=>{let h=location.hash.slice(1),x=seite(h);if(!x){h='start';x=seite(h)}
+ if(x.st===0){weg=[h]}else if(rueck){}else if(weg[weg.length-2]===h){weg.pop()}else weg.push(h);rueck=false;
+ const r=erst?0:x.st>stufe?1:x.st<stufe?-1:0;erst=false;akt=h;aktS=x;stufe=x.st;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('an',a.dataset.t===x.tab));
+ zu();kopf();main.innerHTML=x.html;main.scrollTop=0;
+ if(r&&!RM&&main.animate)main.animate([{opacity:0,transform:'translateX('+(r*22)+'px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.32,.72,0,1)'})};
+
+const AKT={
+zurueck(){weg.pop();const z=weg[weg.length-1]||aktS.z;rueck=true;location.hash=z;return false},
+suche(){blatt(suchBlatt);setTimeout(()=>{const f=$('#suchfeld');if(f)f.focus()},80);return false},
+tipp(b){sS=b.dataset.q;const f=$('#suchfeld');if(f)f.value=sS;$('#suchtreffer').innerHTML=treffer();return false},
+schreib(){nFoto=null;blatt(schreibBlatt);return false},
+stimm(){blatt(stimmBlatt);return false},
+stimme(b){Z.stimme=b.dataset.w},
+kal(b){const id=b.dataset.id;blatt(()=>kalBlatt(id));return false},
+ical(b){const id=b.dataset.id;if(!DL)return false;DL.save({filename:'rt34-'+id+'.ics',data:ics(id==='alle'?kommend():[T.find(x=>x.id===id)])}).then(()=>toast('Kalenderdatei gespeichert.'),()=>toast('Speichern abgebrochen.'));return false},
+intro(){iS=0;introZeig();return false},introweiter(){iS++;introZeig();return false},
+introzu(){$('#intro').hidden=true;Z.intro=1},
+schliessen(){zu();return false},
+zu(b){const id=b.dataset.id,w=b.dataset.w;if(Z.zu[id]===w)delete Z.zu[id];else Z.zu[id]=w;toast(Z.zu[id]==='ja'?'Gemerkt: Du bist dabei.':Z.zu[id]==='nein'?'Gemerkt: Du bist nicht dabei.':'Antwort zurückgenommen.')},
+wahl(b){const id=b.dataset.id,i=+b.dataset.i;if(Z.wahl[id]===i)delete Z.wahl[id];else Z.wahl[id]=i},
+mag(b){const id=b.dataset.id,an=!Z.mag[id];Z.mag[id]=an;sichern();b.classList.toggle('an',an);b.setAttribute('aria-pressed',an);b.lastElementChild.textContent=an?'Gefällt dir':'Gefällt mir';if(an&&!RM&&b.firstElementChild.animate)b.firstElementChild.animate([{transform:'scale(.8)'},{transform:'scale(1.2)',offset:.5},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'});return false},
+loesch(b){const id=b.dataset.id;Z.posts=Z.posts.filter(p=>p.id!==id);const i=FL.findIndex(p=>p.id===id);if(i>=0)FL.splice(i,1);toast('Beitrag gelöscht.');if(akt!=='start'){sichern();rueck=true;weg.pop();location.hash='start';return false}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(e.target.id==='grund')zu();return}const f=AKT[b.dataset.a];if(!f)return;if(f(b)!==false){sichern();neu()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f;
+ if(f==='kom'){const x=$('#ki').value.trim(),id=e.target.dataset.id;if(!x)return;(Z.kom[id]=Z.kom[id]||[]).push(x)}
+ if(f==='neu'){const x=$('#n-text').value.trim();if(!x&&!nFoto){toast('Schreib zuerst ein paar Worte.');return}const n=new Date(),p={id:'e'+n.getTime(),wer:'Du',d:n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate(),x,eigen:1};if(nFoto){p.bild=nFoto;FL.unshift(p);nFoto=null}else Z.posts.unshift(p);zu();toast('Gepostet. Im Entwurf siehst nur du den Beitrag.')}
+ sichern();neu()});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='suche-mit'){sM=t.value;$('#liste-mit').innerHTML=mitListe()}
+ if(t.id==='suchfeld'){sS=t.value;$('#suchtreffer').innerHTML=treffer()}
+ if(t.id==='stimmtext'){Z.stimmtext=t.value;sichern();const a=$('#stimmlink');if(a)a.href=wa('RT34 App: Ich bin '+(Z.stimme==='ja'?'dafür':'dagegen')+'.'+(t.value.trim()?' '+t.value.trim():''))}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='n-foto'&&t.files&&t.files[0]){nFoto=URL.createObjectURL(t.files[0]);const v=$('#n-vor');v.textContent='';const i=document.createElement('img');i.src=nFoto;i.alt='Vorschau';i.className='vorschau';v.appendChild(i);$('#n-fl').textContent='Anderes Foto'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zu()});
+/* Blatt am Griff nach unten ziehen: ein schneller Wisch reicht, nach oben mit Widerstand */
+let zy=null,zt=0,zd=0;
+sh.addEventListener('pointerdown',e=>{if(zy!==null||!e.target.closest('#griff'))return;zy=e.clientY;zt=Date.now();zd=0;try{sh.setPointerCapture(e.pointerId)}catch(x){}sh.style.transition='none'});
+sh.addEventListener('pointermove',e=>{if(zy===null)return;zd=e.clientY-zy;sh.style.transform='translateY('+(zd>0?zd:-Math.sqrt(-zd)*2)+'px)'});
+const los=()=>{if(zy===null)return;const v=Math.abs(zd)/((Date.now()-zt)||1);zy=null;sh.style.transition='';sh.style.transform='';if(zd>0&&(zd>sh.offsetHeight*.25||(zd>12&&v>.4)))zu()};
+sh.addEventListener('pointerup',los);sh.addEventListener('pointercancel',los);
+addEventListener('hashchange',zeige);zeige();if(!Z.intro)introZeig();
+}
+</script>
+</body>
+</html>
